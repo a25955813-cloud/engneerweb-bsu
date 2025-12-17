@@ -9,17 +9,28 @@
   <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet" />
   <script src="https://unpkg.com/lucide@latest"></script>
   
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;800;900&display=swap" rel="stylesheet">
   
   <style>
+    * { scroll-behavior: smooth; }
     body { 
       font-family: 'Cairo', sans-serif; 
-      background: linear-gradient(135deg, #0a0a1f 0%, #1a1a3e 50%, #0f172a 100%);
-      position: relative;
-      overflow-x: hidden;
+      transition: background 0.3s ease;
     }
     
-    /* خلفية متحركة */
+    .theme-dark {
+      background: linear-gradient(135deg, #0a0a1f 0%, #1a1a3e 50%, #0f172a 100%);
+    }
+    .theme-ocean {
+      background: linear-gradient(135deg, #001f3f 0%, #003d7a 50%, #0066cc 100%);
+    }
+    .theme-sunset {
+      background: linear-gradient(135deg, #1a0a2e 0%, #3d1a52 50%, #7b2869 100%);
+    }
+    .theme-forest {
+      background: linear-gradient(135deg, #0a1f0f 0%, #1a3d2e 50%, #2e5d4a 100%);
+    }
+    
     .animated-bg {
       position: fixed;
       top: 0;
@@ -28,19 +39,86 @@
       height: 100%;
       z-index: 0;
       opacity: 0.3;
+      pointer-events: none;
     }
     
     .floating-shape {
       position: absolute;
       border-radius: 50%;
       filter: blur(80px);
-      animation: float 20s infinite ease-in-out;
+      animation: float 15s infinite ease-in-out;
+      will-change: transform;
     }
     
     @keyframes float {
-      0%, 100% { transform: translate(0, 0) scale(1); }
-      33% { transform: translate(100px, -100px) scale(1.1); }
-      66% { transform: translate(-100px, 100px) scale(0.9); }
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+      33% { transform: translate3d(100px, -100px, 0) scale(1.1) rotate(120deg); }
+      66% { transform: translate3d(-100px, 100px, 0) scale(0.9) rotate(240deg); }
+    }
+    
+    .geometric-shape {
+      position: absolute;
+      opacity: 0.15;
+      animation: geometricFloat 20s infinite ease-in-out;
+    }
+    
+    @keyframes geometricFloat {
+      0%, 100% { 
+        transform: translate(0, 0) rotate(0deg);
+        opacity: 0.15;
+      }
+      25% { 
+        transform: translate(50px, -80px) rotate(90deg);
+        opacity: 0.25;
+      }
+      50% { 
+        transform: translate(100px, 0) rotate(180deg);
+        opacity: 0.15;
+      }
+      75% { 
+        transform: translate(50px, 80px) rotate(270deg);
+        opacity: 0.25;
+      }
+    }
+    
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      animation: particleFloat 15s infinite ease-in-out;
+    }
+    
+    @keyframes particleFloat {
+      0%, 100% { 
+        transform: translateY(0) translateX(0);
+        opacity: 0;
+      }
+      10% { opacity: 0.5; }
+      90% { opacity: 0.5; }
+      100% { 
+        transform: translateY(-100vh) translateX(50px);
+        opacity: 0;
+      }
+    }
+    
+    .floating-icon {
+      position: absolute;
+      font-size: 3rem;
+      opacity: 0.1;
+      animation: iconFloat 25s infinite ease-in-out;
+    }
+    
+    @keyframes iconFloat {
+      0%, 100% { 
+        transform: translate(0, 0) rotate(0deg);
+        opacity: 0.1;
+      }
+      50% { 
+        transform: translate(150px, -150px) rotate(180deg);
+        opacity: 0.2;
+      }
     }
     
     .glass { 
@@ -56,47 +134,23 @@
       border: 1px solid rgba(255, 255, 255, 0.15);
     }
     
+    .course-card {
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeInUp 0.5s ease-out forwards;
+      will-change: opacity, transform;
+    }
+    
     @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(30px); }
       to { opacity: 1; transform: translateY(0); }
     }
     
-    @keyframes pulse-glow {
-      0%, 100% { box-shadow: 0 0 20px rgba(6, 182, 212, 0.4); }
-      50% { box-shadow: 0 0 40px rgba(6, 182, 212, 0.7); }
-    }
-    
-    .course-card {
-      animation: fadeInUp 0.6s ease-out forwards;
-      opacity: 0;
-      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    
     .course-card:hover {
-      transform: translateY(-10px) scale(1.03);
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      transform: translateY(-10px) scale(1.02);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
     
-    .stat-card {
-      background: linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
-    }
-    
-    .search-glow:focus {
-      animation: pulse-glow 2s infinite;
-    }
-    
-    /* تأخير الأنيميشن للكروت */
-    .course-card:nth-child(1) { animation-delay: 0.1s; }
-    .course-card:nth-child(2) { animation-delay: 0.2s; }
-    .course-card:nth-child(3) { animation-delay: 0.3s; }
-    .course-card:nth-child(4) { animation-delay: 0.4s; }
-    .course-card:nth-child(5) { animation-delay: 0.5s; }
-    .course-card:nth-child(6) { animation-delay: 0.6s; }
-    .course-card:nth-child(7) { animation-delay: 0.7s; }
-    .course-card:nth-child(8) { animation-delay: 0.8s; }
-    .course-card:nth-child(9) { animation-delay: 0.9s; }
-    .course-card:nth-child(10) { animation-delay: 1.0s; }
-    .course-card:nth-child(11) { animation-delay: 1.1s; }
+    .course-card:nth-child(n) { animation-delay: calc(var(--index) * 0.05s); }
     
     .gradient-text {
       background: linear-gradient(135deg, #06b6d4 0%, #a855f7 50%, #ec4899 100%);
@@ -105,85 +159,129 @@
       background-clip: text;
     }
     
-    /* Scrollbar تصميم جميل */
-    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar { width: 8px; }
     ::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.05); }
-    ::-webkit-scrollbar-thumb { background: linear-gradient(135deg, #06b6d4, #a855f7); border-radius: 10px; }
-
-    /* Custom DaisyUI classes for better integration */
-    .btn-cyan {
-        color: #06b6d4;
-        border-color: #06b6d4;
-    }
-    .btn-purple {
-        color: #a855f7;
-        border-color: #a855f7;
-    }
-    .btn-pink {
-        color: #ec4899;
-        border-color: #ec4899;
-    }
-
-    /* تحسينات جديدة */
-    .favorite-btn.active {
-        color: #ec4899;
-        fill: #ec4899;
+    ::-webkit-scrollbar-thumb { 
+      background: linear-gradient(135deg, #06b6d4, #a855f7); 
+      border-radius: 10px; 
     }
     
-    .progress-ring {
-      transform: rotate(-90deg);
-    }
-    
-    .progress-ring-circle {
-      transition: stroke-dashoffset 0.5s;
-      transform: rotate(90deg);
-      transform-origin: 50% 50%;
-    }
+    .favorite-btn { transition: all 0.3s ease; }
+    .favorite-btn.active { color: #ec4899; transform: scale(1.2); }
     
     .notification {
       position: fixed;
       top: 20px;
       right: 20px;
-      z-index: 1000;
-      animation: slideInRight 0.5s, slideOutRight 0.5s 2.5s forwards;
+      z-index: 9999;
+      animation: slideIn 0.3s ease-out, slideOut 0.3s ease-in 2.7s forwards;
     }
     
-    @keyframes slideInRight {
+    @keyframes slideIn {
       from { transform: translateX(100%); opacity: 0; }
       to { transform: translateX(0); opacity: 1; }
     }
     
-    @keyframes slideOutRight {
-      from { transform: translateX(0); opacity: 1; }
+    @keyframes slideOut {
       to { transform: translateX(100%); opacity: 0; }
     }
     
     .skeleton {
       background: linear-gradient(90deg, rgba(255,255,255,0.05) 25%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.05) 75%);
       background-size: 200% 100%;
-      animation: loading 1.5s infinite;
+      animation: loading 1.2s infinite;
     }
     
     @keyframes loading {
-      0% { background-position: 200% 0; }
-      100% { background-position: -200% 0; }
-    }
-
-    .link-item {
-      transition: all 0.3s ease;
+      to { background-position: -200% 0; }
     }
     
-    .link-item:hover {
-      transform: translateX(-5px);
+    .link-item { transition: all 0.2s ease; }
+    .link-item:hover { transform: translateX(-5px); }
+    
+    .modal-box {
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+    
+    .btn { transition: all 0.2s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    
+    .theme-btn {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .theme-btn:hover { transform: scale(1.1); }
+    
+    @media (min-width: 1536px) {
+      .courses-grid-2xl { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     }
   </style>
 </head>
-<body class="min-h-screen text-white">
+<body class="min-h-screen text-white theme-dark" id="mainBody">
 
-<div class="animated-bg">
+<div class="animated-bg" id="animatedBg">
   <div class="floating-shape" style="width: 300px; height: 300px; background: #06b6d4; top: 10%; right: 10%;"></div>
   <div class="floating-shape" style="width: 400px; height: 400px; background: #a855f7; bottom: 20%; left: 15%; animation-delay: -5s;"></div>
   <div class="floating-shape" style="width: 250px; height: 250px; background: #ec4899; top: 50%; right: 40%; animation-delay: -10s;"></div>
+  
+  <svg class="geometric-shape" style="top: 15%; left: 20%; width: 100px; height: 100px;" viewBox="0 0 100 100">
+    <polygon points="50,10 90,90 10,90" fill="#06b6d4" opacity="0.2"/>
+  </svg>
+  <svg class="geometric-shape" style="top: 60%; right: 15%; width: 80px; height: 80px; animation-delay: -7s;" viewBox="0 0 100 100">
+    <rect x="10" y="10" width="80" height="80" fill="#a855f7" opacity="0.2"/>
+  </svg>
+  <svg class="geometric-shape" style="top: 30%; left: 70%; width: 90px; height: 90px; animation-delay: -3s;" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="40" fill="#ec4899" opacity="0.2"/>
+  </svg>
+  <svg class="geometric-shape" style="bottom: 30%; left: 40%; width: 70px; height: 70px; animation-delay: -12s;" viewBox="0 0 100 100">
+    <polygon points="50,10 80,40 80,70 50,90 20,70 20,40" fill="#10b981" opacity="0.2"/>
+  </svg>
+  
+  <div class="floating-icon" style="top: 20%; right: 30%; animation-delay: -2s;">🔬</div>
+  <div class="floating-icon" style="top: 70%; left: 25%; animation-delay: -8s;">⚙️</div>
+  <div class="floating-icon" style="top: 40%; right: 60%; animation-delay: -5s;">📐</div>
+  <div class="floating-icon" style="bottom: 25%; right: 20%; animation-delay: -11s;">💡</div>
+  
+  <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+  <div class="particle" style="left: 20%; animation-delay: -2s;"></div>
+  <div class="particle" style="left: 30%; animation-delay: -4s;"></div>
+  <div class="particle" style="left: 40%; animation-delay: -6s;"></div>
+  <div class="particle" style="left: 50%; animation-delay: -8s;"></div>
+  <div class="particle" style="left: 60%; animation-delay: -10s;"></div>
+  <div class="particle" style="left: 70%; animation-delay: -12s;"></div>
+  <div class="particle" style="left: 80%; animation-delay: -14s;"></div>
+  <div class="particle" style="left: 90%; animation-delay: -16s;"></div>
+</div>
+
+<div class="fixed bottom-6 left-6 z-50 flex flex-col gap-3">
+  <div class="theme-btn glass" onclick="changeTheme('dark')" title="مظهر داكن">
+    <i data-lucide="moon" class="w-6 h-6 text-blue-400"></i>
+  </div>
+  <div class="theme-btn glass" onclick="changeTheme('ocean')" title="مظهر المحيط">
+    <i data-lucide="waves" class="w-6 h-6 text-cyan-400"></i>
+  </div>
+  <div class="theme-btn glass" onclick="changeTheme('sunset')" title="مظهر الغروب">
+    <i data-lucide="sunset" class="w-6 h-6 text-pink-400"></i>
+  </div>
+  <div class="theme-btn glass" onclick="changeTheme('forest')" title="مظهر الغابة">
+    <i data-lucide="trees" class="w-6 h-6 text-green-400"></i>
+  </div>
+</div>
+
+<div class="fixed bottom-6 right-6 z-50 flex flex-col gap-3">
+  <button class="btn btn-lg btn-circle glass-strong hover:scale-110" onclick="openAddCourseModal(false)" title="إضافة مادة شخصية">
+    <i data-lucide="plus" class="w-8 h-8 text-cyan-400"></i>
+  </button>
+  <button class="btn btn-lg btn-circle glass-strong hover:scale-110 border-2 border-yellow-400" onclick="openAddCourseModal(true)" title="إضافة مادة للجميع">
+    <i data-lucide="users-plus" class="w-8 h-8 text-yellow-400"></i>
+  </button>
 </div>
 
 <div class="container mx-auto p-4 md:p-6 max-w-7xl relative z-10">
@@ -202,8 +300,8 @@
         <div class="text-xs text-gray-400">مادة متاحة</div>
       </div>
       <div class="stat-card glass rounded-2xl p-4">
-        <div class="text-3xl font-black text-purple-400">11</div>
-        <div class="text-xs text-gray-400">مواد أساسية</div>
+        <div class="text-3xl font-black text-purple-400" id="totalDepts">0</div>
+        <div class="text-xs text-gray-400">قسم</div>
       </div>
       <div class="stat-card glass rounded-2xl p-4">
         <div class="text-3xl font-black text-pink-400">72+</div>
@@ -217,52 +315,32 @@
   </header>
 
   <div class="glass-strong rounded-3xl p-6 mb-8">
-    <div class="relative">
+    <div class="relative mb-6">
       <input type="text" id="search" placeholder="ابحث عن أي مادة... جرب: استاتيكا، جبر، رسم هندسي" 
-             class="w-full input input-lg glass-strong text-white placeholder-gray-400 text-base md:text-lg pr-4 pl-12 search-glow"
+             class="w-full input input-lg glass-strong text-white placeholder-gray-400 text-base md:text-lg pr-4 pl-12"
              onkeyup="filterCourses()">
       <i data-lucide="search" class="absolute left-4 top-1/2 -translate-y-1/2 text-cyan-400 w-6 h-6"></i>
     </div>
     
-    <div class="grid grid-cols-2 md:grid-cols-5 gap-3 mt-6">
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-3 mb-4">
       <select id="deptFilter" class="select select-bordered glass text-sm" onchange="filterCourses()">
         <option value="">كل الأقسام 📚</option>
-        <option>الرياضيات</option>
-        <option>الفيزياء</option>
-        <option>الكيمياء</option>
-        <option>الرسم الهندسي</option>
-        <option>الميكانيكا</option>
-        <option>عام</option>
-        <option>لغات</option>
-        <option>كهرباء</option>
-        <option>علوم الحاسب</option>
-        <option>الإنتاج</option>
       </select>
       <select id="semFilter" class="select select-bordered glass text-sm" onchange="filterCourses()">
         <option value="">كل الترمات 📅</option>
-        <option value="1">ترم 1</option>
-        <option value="2">ترم 2</option>
-        <option value="3">ترم 3</option>
-        <option value="4">ترم 4</option>
-        <option value="5">ترم 5</option>
-        <option value="6">ترم 6</option>
       </select>
       <button class="btn btn-outline btn-cyan text-sm" onclick="filterCourses()">
-        <i data-lucide="filter" class="w-4 h-4"></i>
-        تصفية
+        <i data-lucide="filter" class="w-4 h-4"></i> تصفية
       </button>
       <button class="btn btn-outline btn-purple text-sm" onclick="resetFilters()">
-        <i data-lucide="refresh-cw" class="w-4 h-4"></i>
-        إعادة تعيين
+        <i data-lucide="refresh-cw" class="w-4 h-4"></i> إعادة تعيين
       </button>
       <button class="btn btn-outline btn-pink text-sm" onclick="sortCourses()">
-        <i data-lucide="sort-asc" class="w-4 h-4"></i>
-        ترتيب
+        <i data-lucide="sort-asc" class="w-4 h-4"></i> ترتيب
       </button>
     </div>
     
-    <!-- تحسينات جديدة: تصفية إضافية -->
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-4">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
       <select id="difficultyFilter" class="select select-bordered glass text-sm" onchange="filterCourses()">
         <option value="">كل المستويات</option>
         <option value="سهل">سهل</option>
@@ -274,12 +352,10 @@
         <span id="favoritesText">المفضلة</span>
       </button>
       <button class="btn btn-outline btn-purple text-sm" onclick="toggleProgressView()">
-        <i data-lucide="trending-up" class="w-4 h-4"></i>
-        التقدم الدراسي
+        <i data-lucide="trending-up" class="w-4 h-4"></i> التقدم
       </button>
       <button class="btn btn-outline btn-pink text-sm" onclick="exportData()">
-        <i data-lucide="download" class="w-4 h-4"></i>
-        تصدير البيانات
+        <i data-lucide="download" class="w-4 h-4"></i> تصدير
       </button>
     </div>
   </div>
@@ -288,1244 +364,538 @@
     <span id="resultsCount" class="text-cyan-300 text-lg font-semibold"></span>
   </div>
 
-  <div id="coursesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+  <div id="coursesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 courses-grid-2xl gap-6 mb-12">
   </div>
 
   <footer class="glass-strong rounded-3xl p-8 text-center mt-16">
-    <div class="flex flex-col md:flex-row items-center justify-center gap-4">
-      
-      <div class="text-gray-400 text-sm">
-        <div class="text-2xl font-black gradient-text">منصة كلية الهندسة</div>
-        <p>© 2025 كلية الهندسة - بني سويف</p>
-        <p class="mt-1">جميع الحقوق محفوظة</p>
-      </div>
-      
-    </div>
+    <div class="text-2xl font-black gradient-text mb-2">منصة كلية الهندسة</div>
+    <p class="text-gray-400 text-sm">© 2025 كلية الهندسة - بني سويف | جميع الحقوق محفوظة</p>
   </footer>
 </div>
 
 <dialog id="resources_modal" class="modal">
   <div class="modal-box glass text-white p-6 max-w-5xl w-11/12"> 
-    <h3 class="font-bold text-2xl text-cyan-300 mb-6" id="resources_modal_title">مصادر وأسئلة المادة</h3>
-    
-    <div id="resources_content" class="space-y-6 max-h-[70vh] overflow-y-auto">
-    </div>
-
+    <h3 class="font-bold text-2xl text-cyan-300 mb-6" id="resources_modal_title">مصادر المادة</h3>
+    <div id="resources_content" class="space-y-6"></div>
     <div class="modal-action">
       <button type="button" class="btn btn-outline" onclick="document.getElementById('resources_modal').close()">إغلاق</button>
     </div>
   </div>
-  <form method="dialog" class="modal-backdrop">
-    <button>إغلاق</button>
-  </form>
+  <form method="dialog" class="modal-backdrop"><button>إغلاق</button></form>
 </dialog>
 
-<!-- نموذج التقدم الدراسي -->
-<dialog id="progress_modal" class="modal">
+<dialog id="icon_picker_modal" class="modal">
   <div class="modal-box glass text-white p-6 max-w-3xl w-11/12"> 
-    <h3 class="font-bold text-2xl text-cyan-300 mb-6">التقدم الدراسي</h3>
+    <h3 class="font-bold text-2xl text-cyan-300 mb-6">اختر أيقونة للمادة</h3>
     
-    <div id="progress_content" class="space-y-6 max-h-[70vh] overflow-y-auto">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="glass rounded-xl p-4">
-          <h4 class="text-lg font-bold text-cyan-300 mb-2">إجمالي التقدم</h4>
-          <div class="flex items-center justify-center">
-            <div class="relative w-32 h-32">
-              <svg class="w-full h-full progress-ring" viewBox="0 0 100 100">
-                <circle class="text-gray-700 stroke-current" stroke-width="10" cx="50" cy="50" r="40" fill="transparent" />
-                <circle class="text-cyan-400 stroke-current progress-ring-circle" stroke-width="10" stroke-linecap="round" cx="50" cy="50" r="40" fill="transparent" stroke-dasharray="251.2" stroke-dashoffset="125.6" />
-              </svg>
-              <div class="absolute inset-0 flex items-center justify-center">
-                <span class="text-2xl font-bold text-cyan-300" id="overallProgress">50%</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        
-        <div class="glass rounded-xl p-4">
-          <h4 class="text-lg font-bold text-cyan-300 mb-2">التقدم حسب الترم</h4>
-          <div id="semesterProgress" class="space-y-3">
-            <!-- سيتم ملؤها ديناميكياً -->
-          </div>
+    <div class="space-y-4">
+      <div>
+        <h4 class="text-lg font-bold text-purple-300 mb-3">الرياضيات</h4>
+        <div class="grid grid-cols-6 md:grid-cols-10 gap-3">
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('∫')">∫</button>
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('∑')">∑</button>
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('π')">π</button>
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('∞')">∞</button>
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('√')">√</button>
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('𝑥')">𝑥</button>
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('📐')">📐</button>
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('📊')">📊</button>
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('📈')">📈</button>
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('🔢')">🔢</button>
         </div>
       </div>
       
-      <div class="glass rounded-xl p-4">
-        <h4 class="text-lg font-bold text-cyan-300 mb-2">التقدم حسب المادة</h4>
-        <div id="courseProgress" class="space-y-3">
-          <!-- سيتم ملؤها ديناميكياً -->
+      <div>
+        <h4 class="text-lg font-bold text-green-300 mb-3">العلوم</h4>
+        <div class="grid grid-cols-6 md:grid-cols-10 gap-3">
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('🔬')">🔬</button>
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('🧪')">🧪</button>
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('⚗️')">⚗️</button>
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('🧬')">🧬</button>
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('🔭')">🔭</button>
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('🌡️')">🌡️</button>
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('⚛️')">⚛️</button>
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('💉')">💉</button>
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('🧫')">🧫</button>
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('🦠')">🦠</button>
+        </div>
+      </div>
+      
+      <div>
+        <h4 class="text-lg font-bold text-cyan-300 mb-3">الهندسة والميكانيكا</h4>
+        <div class="grid grid-cols-6 md:grid-cols-10 gap-3">
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('⚙️')">⚙️</button>
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('🔧')">🔧</button>
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('🔨')">🔨</button>
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('🛠️')">🛠️</button>
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('⚖️')">⚖️</button>
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('🚀')">🚀</button>
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('✈️')">✈️</button>
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('🏗️')">🏗️</button>
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('🏭')">🏭</button>
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('⚡')">⚡</button>
+        </div>
+      </div>
+      
+      <div>
+        <h4 class="text-lg font-bold text-yellow-300 mb-3">الكهرباء والإلكترونيات</h4>
+        <div class="grid grid-cols-6 md:grid-cols-10 gap-3">
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('💡')">💡</button>
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('🔌')">🔌</button>
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('🔋')">🔋</button>
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('📡')">📡</button>
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('📻')">📻</button>
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('🎛️')">🎛️</button>
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('🖥️')">🖥️</button>
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('⌨️')">⌨️</button>
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('🖱️')">🖱️</button>
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('💾')">💾</button>
+        </div>
+      </div>
+      
+      <div>
+        <h4 class="text-lg font-bold text-pink-300 mb-3">الحاسب والبرمجة</h4>
+        <div class="grid grid-cols-6 md:grid-cols-10 gap-3">
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('💻')">💻</button>
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('⌨️')">⌨️</button>
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('🖥️')">🖥️</button>
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('📱')">📱</button>
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('🤖')">🤖</button>
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('🎮')">🎮</button>
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('🕹️')">🕹️</button>
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('💿')">💿</button>
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('📀')">📀</button>
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('🔐')">🔐</button>
+        </div>
+      </div>
+      
+      <div>
+        <h4 class="text-lg font-bold text-orange-300 mb-3">عام</h4>
+        <div class="grid grid-cols-6 md:grid-cols-10 gap-3">
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('📚')">📚</button>
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('📖')">📖</button>
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('📝')">📝</button>
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('✏️')">✏️</button>
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('📓')">📓</button>
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('🎓')">🎓</button>
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('🏫')">🏫</button>
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('🔤')">🔤</button>
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('🏛️')">🏛️</button>
+          <button type="button" class="btn btn-lg glass hover:scale-110" onclick="selectIcon('🌍')">🌍</button>
         </div>
       </div>
     </div>
+    
+    <div class="modal-action">
+      <button type="button" class="btn btn-outline" onclick="document.getElementById('icon_picker_modal').close()">إلغاء</button>
+    </div>
+  </div>
+  <form method="dialog" class="modal-backdrop"><button>إغلاق</button></form>
+</dialog>
 
+<dialog id="progress_modal" class="modal">
+  <div class="modal-box glass text-white p-6 max-w-3xl w-11/12"> 
+    <h3 class="font-bold text-2xl text-cyan-300 mb-6">التقدم الدراسي</h3>
+    <div id="progress_content" class="space-y-6"></div>
     <div class="modal-action">
       <button type="button" class="btn btn-outline" onclick="document.getElementById('progress_modal').close()">إغلاق</button>
     </div>
   </div>
-  <form method="dialog" class="modal-backdrop">
-    <button>إغلاق</button>
-  </form>
+  <form method="dialog" class="modal-backdrop"><button>إغلاق</button></form>
+</dialog>
+
+<dialog id="auth_modal" class="modal">
+  <div class="modal-box glass text-white p-6 max-w-md w-11/12"> 
+    <h3 class="font-bold text-2xl text-yellow-300 mb-6 flex items-center">
+      <i data-lucide="shield-alert" class="w-6 h-6 ml-2"></i> مصادقة المسؤول
+    </h3>
+    
+    <div class="alert alert-warning glass mb-4">
+      <i data-lucide="info" class="w-5 h-5"></i>
+      <span>هذا الإجراء سيؤثر على جميع المستخدمين</span>
+    </div>
+    
+    <div class="space-y-4">
+      <div class="form-control">
+        <label class="label"><span class="label-text text-white">اسم المستخدم</span></label>
+        <input type="text" id="auth_username" class="input glass" placeholder="أدخل اسم المستخدم">
+      </div>
+      
+      <div class="form-control">
+        <label class="label"><span class="label-text text-white">كلمة المرور</span></label>
+        <input type="password" id="auth_password" class="input glass" placeholder="أدخل كلمة المرور">
+      </div>
+    </div>
+    
+    <div class="modal-action">
+      <button type="button" class="btn btn-outline" onclick="cancelAuth()">إلغاء</button>
+      <button type="button" class="btn btn-warning" onclick="verifyAuth()">
+        <i data-lucide="check" class="w-4 h-4"></i> تأكيد
+      </button>
+    </div>
+  </div>
+  <form method="dialog" class="modal-backdrop"><button>إغلاق</button></form>
+</dialog>
+
+<dialog id="add_course_modal" class="modal">
+  <div class="modal-box glass text-white p-6 max-w-4xl w-11/12"> 
+    <h3 class="font-bold text-2xl text-cyan-300 mb-6 flex items-center" id="course_modal_title">
+      <span>إضافة مادة جديدة</span>
+      <span id="shared_badge" class="badge badge-warning mr-2 hidden">
+        <i data-lucide="users" class="w-3 h-3 ml-1"></i> مشتركة
+      </span>
+    </h3>
+    
+    <div class="space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="form-control">
+          <label class="label"><span class="label-text text-white">كود المادة</span></label>
+          <input type="text" id="course_code" class="input glass" placeholder="MATH101">
+        </div>
+        <div class="form-control">
+          <label class="label"><span class="label-text text-white">اسم المادة</span></label>
+          <input type="text" id="course_name" class="input glass" placeholder="تفاضل وتكامل">
+        </div>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="form-control">
+          <label class="label"><span class="label-text text-white">القسم</span></label>
+          <select id="course_dept" class="select glass">
+            <option>الرياضيات</option>
+            <option>الفيزياء</option>
+            <option>الكيمياء</option>
+            <option>الرسم الهندسي</option>
+            <option>الميكانيكا</option>
+            <option>عام</option>
+            <option>لغات</option>
+            <option>كهرباء</option>
+            <option>علوم الحاسب</option>
+            <option>الإنتاج</option>
+          </select>
+        </div>
+        <div class="form-control">
+          <label class="label"><span class="label-text text-white">الترم</span></label>
+          <input type="number" id="course_sem" class="input glass" min="1" max="8" value="1">
+        </div>
+        <div class="form-control">
+          <label class="label"><span class="label-text text-white">الصعوبة</span></label>
+          <select id="course_difficulty" class="select glass">
+            <option>سهل</option>
+            <option selected>متوسط</option>
+            <option>متقدم</option>
+          </select>
+        </div>
+      </div>
+      
+      <div class="form-control">
+        <label class="label"><span class="label-text text-white">الوصف</span></label>
+        <textarea id="course_desc" class="textarea glass h-20" placeholder="وصف المادة"></textarea>
+      </div>
+      
+      <div class="form-control">
+        <label class="label"><span class="label-text text-white">رابط الفيديو الأساسي</span></label>
+        <input type="url" id="course_video" class="input glass" placeholder="https://...">
+      </div>
+      
+      <div class="form-control">
+        <label class="label"><span class="label-text text-white">الأيقونة</span></label>
+        <div class="flex gap-2 items-center">
+          <input type="text" id="course_icon" class="input glass flex-1" placeholder="📚" maxlength="2" readonly>
+          <button type="button" class="btn btn-outline btn-cyan" onclick="openIconPicker()">
+            <i data-lucide="smile" class="w-4 h-4"></i> اختر أيقونة
+          </button>
+        </div>
+      </div>
+      
+      <div class="form-control">
+        <label class="label"><span class="label-text text-white">اللون</span></label>
+        <select id="course_color" class="select glass">
+          <option value="cyan">أزرق فاتح</option>
+          <option value="purple">بنفسجي</option>
+          <option value="pink">وردي</option>
+          <option value="green">أخضر</option>
+          <option value="blue">أزرق</option>
+          <option value="red">أحمر</option>
+          <option value="orange">برتقالي</option>
+          <option value="yellow">أصفر</option>
+          <option value="indigo">نيلي</option>
+          <option value="teal">أزرق مخضر</option>
+        </select>
+      </div>
+      
+      <div class="divider text-cyan-300">الروابط (اختياري - يمكن إضافتها لاحقاً)</div>
+      
+      <div class="collapse collapse-arrow glass">
+        <input type="checkbox"> 
+        <div class="collapse-title font-medium">روابط المحاضرات (15 رابط)</div>
+        <div class="collapse-content">
+          <div id="lectures_container" class="space-y-2"></div>
+          <button type="button" class="btn btn-sm btn-outline btn-cyan mt-2" onclick="generateLinkInputs('lectures', 15)">
+            <i data-lucide="plus" class="w-4 h-4"></i> توليد حقول الروابط
+          </button>
+        </div>
+      </div>
+      
+      <div class="collapse collapse-arrow glass">
+        <input type="checkbox">
+        <div class="collapse-title font-medium">روابط الأسئلة (15 رابط)</div>
+        <div class="collapse-content">
+          <div id="questions_container" class="space-y-2"></div>
+          <button type="button" class="btn btn-sm btn-outline btn-cyan mt-2" onclick="generateLinkInputs('questions', 15)">
+            <i data-lucide="plus" class="w-4 h-4"></i> توليد حقول الروابط
+          </button>
+        </div>
+      </div>
+      
+      <div class="collapse collapse-arrow glass">
+        <input type="checkbox">
+        <div class="collapse-title font-medium">روابط الحلول (15 رابط)</div>
+        <div class="collapse-content">
+          <div id="solutions_container" class="space-y-2"></div>
+          <button type="button" class="btn btn-sm btn-outline btn-cyan mt-2" onclick="generateLinkInputs('solutions', 15)">
+            <i data-lucide="plus" class="w-4 h-4"></i> توليد حقول الروابط
+          </button>
+        </div>
+      </div>
+      
+      <div class="collapse collapse-arrow glass">
+        <input type="checkbox">
+        <div class="collapse-title font-medium">روابط الامتحانات (15 رابط)</div>
+        <div class="collapse-content">
+          <div id="exams_container" class="space-y-2"></div>
+          <button type="button" class="btn btn-sm btn-outline btn-cyan mt-2" onclick="generateLinkInputs('exams', 15)">
+            <i data-lucide="plus" class="w-4 h-4"></i> توليد حقول الروابط
+          </button>
+        </div>
+      </div>
+      
+      <div class="collapse collapse-arrow glass">
+        <input type="checkbox">
+        <div class="collapse-title font-medium">روابط حلول الامتحانات (15 رابط)</div>
+        <div class="collapse-content">
+          <div id="exam_solutions_container" class="space-y-2"></div>
+          <button type="button" class="btn btn-sm btn-outline btn-cyan mt-2" onclick="generateLinkInputs('exam_solutions', 15)">
+            <i data-lucide="plus" class="w-4 h-4"></i> توليد حقول الروابط
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="modal-action">
+      <button type="button" class="btn btn-outline" onclick="document.getElementById('add_course_modal').close()">إلغاء</button>
+      <button type="button" class="btn btn-primary" onclick="saveCourse()">
+        <i data-lucide="save" class="w-4 h-4"></i> حفظ المادة
+      </button>
+    </div>
+  </div>
+  <form method="dialog" class="modal-backdrop"><button>إغلاق</button></form>
 </dialog>
 
 <script>
-// ********************************************************************************
-// ** مصفوفة المواد (courses) - مع روابط مباشرة قابلة للتعديل **
-// ********************************************************************************
-const courses = [
-  // 1. كيمياء (CHEM101)
-  {
-    code: "CHEM101",
-    name: "كيمياء",
-    dept: "الكيمياء",
-    sem: 1,
-    color: "green",
-    icon: "🧪",
-    desc: "التركيب الذري والروابط الكيميائية والتفاعلات الأساسية.",
-    difficulty: "متوسط",
-    video: "https://example.com/chem101/video",
-    lectures: [
-      { id: 1, url: "https://example.com/chem101/lecture1" },
-      { id: 2, url: "https://example.com/chem101/lecture2" },
-      { id: 3, url: "https://example.com/chem101/lecture3" },
-      { id: 4, url: "https://example.com/chem101/lecture4" },
-      { id: 5, url: "https://example.com/chem101/lecture5" },
-      { id: 6, url: "https://example.com/chem101/lecture6" },
-      { id: 7, url: "https://example.com/chem101/lecture7" },
-      { id: 8, url: "https://example.com/chem101/lecture8" },
-      { id: 9, url: "https://example.com/chem101/lecture9" },
-      { id: 10, url: "https://example.com/chem101/lecture10" },
-      { id: 11, url: "https://example.com/chem101/lecture11" },
-      { id: 12, url: "https://example.com/chem101/lecture12" },
-      { id: 13, url: "https://example.com/chem101/lecture13" },
-      { id: 14, url: "https://example.com/chem101/lecture14" },
-      { id: 15, url: "https://example.com/chem101/lecture15" }
-    ],
-    questions: [
-      { id: 1, url: "https://example.com/chem101/question1" },
-      { id: 2, url: "https://example.com/chem101/question2" },
-      { id: 3, url: "https://example.com/chem101/question3" },
-      { id: 4, url: "https://example.com/chem101/question4" },
-      { id: 5, url: "https://example.com/chem101/question5" },
-      { id: 6, url: "https://example.com/chem101/question6" },
-      { id: 7, url: "https://example.com/chem101/question7" },
-      { id: 8, url: "https://example.com/chem101/question8" },
-      { id: 9, url: "https://example.com/chem101/question9" },
-      { id: 10, url: "https://example.com/chem101/question10" },
-      { id: 11, url: "https://example.com/chem101/question11" },
-      { id: 12, url: "https://example.com/chem101/question12" },
-      { id: 13, url: "https://example.com/chem101/question13" },
-      { id: 14, url: "https://example.com/chem101/question14" },
-      { id: 15, url: "https://example.com/chem101/question15" }
-    ],
-    solutions: [
-      { id: 1, url: "https://example.com/chem101/solution1" },
-      { id: 2, url: "https://example.com/chem101/solution2" },
-      { id: 3, url: "https://example.com/chem101/solution3" },
-      { id: 4, url: "https://example.com/chem101/solution4" },
-      { id: 5, url: "https://example.com/chem101/solution5" },
-      { id: 6, url: "https://example.com/chem101/solution6" },
-      { id: 7, url: "https://example.com/chem101/solution7" },
-      { id: 8, url: "https://example.com/chem101/solution8" },
-      { id: 9, url: "https://example.com/chem101/solution9" },
-      { id: 10, url: "https://example.com/chem101/solution10" },
-      { id: 11, url: "https://example.com/chem101/solution11" },
-      { id: 12, url: "https://example.com/chem101/solution12" },
-      { id: 13, url: "https://example.com/chem101/solution13" },
-      { id: 14, url: "https://example.com/chem101/solution14" },
-      { id: 15, url: "https://example.com/chem101/solution15" }
-    ],
-    exams: [
-      { id: 1, url: "https://example.com/chem101/exam1" },
-      { id: 2, url: "https://example.com/chem101/exam2" },
-      { id: 3, url: "https://example.com/chem101/exam3" },
-      { id: 4, url: "https://example.com/chem101/exam4" },
-      { id: 5, url: "https://example.com/chem101/exam5" },
-      { id: 6, url: "https://example.com/chem101/exam6" },
-      { id: 7, url: "https://example.com/chem101/exam7" },
-      { id: 8, url: "https://example.com/chem101/exam8" },
-      { id: 9, url: "https://example.com/chem101/exam9" },
-      { id: 10, url: "https://example.com/chem101/exam10" },
-      { id: 11, url: "https://example.com/chem101/exam11" },
-      { id: 12, url: "https://example.com/chem101/exam12" },
-      { id: 13, url: "https://example.com/chem101/exam13" },
-      { id: 14, url: "https://example.com/chem101/exam14" },
-      { id: 15, url: "https://example.com/chem101/exam15" }
-    ],
-    examSolutions: [
-      { id: 1, url: "https://example.com/chem101/exam-solution1" },
-      { id: 2, url: "https://example.com/chem101/exam-solution2" },
-      { id: 3, url: "https://example.com/chem101/exam-solution3" },
-      { id: 4, url: "https://example.com/chem101/exam-solution4" },
-      { id: 5, url: "https://example.com/chem101/exam-solution5" },
-      { id: 6, url: "https://example.com/chem101/exam-solution6" },
-      { id: 7, url: "https://example.com/chem101/exam-solution7" },
-      { id: 8, url: "https://example.com/chem101/exam-solution8" },
-      { id: 9, url: "https://example.com/chem101/exam-solution9" },
-      { id: 10, url: "https://example.com/chem101/exam-solution10" },
-      { id: 11, url: "https://example.com/chem101/exam-solution11" },
-      { id: 12, url: "https://example.com/chem101/exam-solution12" },
-      { id: 13, url: "https://example.com/chem101/exam-solution13" },
-      { id: 14, url: "https://example.com/chem101/exam-solution14" },
-      { id: 15, url: "https://example.com/chem101/exam-solution15" }
-    ],
-    rating: 3.8,
-    progress: 80
-  },
-  
-  // 2. فيزياء (PHYS101)
-  {
-    code: "PHYS101",
-    name: "فيزياء",
-    dept: "الفيزياء",
-    sem: 1,
-    color: "purple",
-    icon: "🔬",
-    desc: "دراسة القوانين الأساسية للفيزياء والميكانيكا والحرارة.",
-    difficulty: "متقدم",
-    video: "https://example.com/phys101/video",
-    lectures: [
-      { id: 1, url: "https://example.com/phys101/lecture1" },
-      { id: 2, url: "https://example.com/phys101/lecture2" },
-      { id: 3, url: "https://example.com/phys101/lecture3" },
-      { id: 4, url: "https://example.com/phys101/lecture4" },
-      { id: 5, url: "https://example.com/phys101/lecture5" },
-      { id: 6, url: "https://example.com/phys101/lecture6" },
-      { id: 7, url: "https://example.com/phys101/lecture7" },
-      { id: 8, url: "https://example.com/phys101/lecture8" },
-      { id: 9, url: "https://example.com/phys101/lecture9" },
-      { id: 10, url: "https://example.com/phys101/lecture10" },
-      { id: 11, url: "https://example.com/phys101/lecture11" },
-      { id: 12, url: "https://example.com/phys101/lecture12" },
-      { id: 13, url: "https://example.com/phys101/lecture13" },
-      { id: 14, url: "https://example.com/phys101/lecture14" },
-      { id: 15, url: "https://example.com/phys101/lecture15" }
-    ],
-    questions: [
-      { id: 1, url: "https://example.com/phys101/question1" },
-      { id: 2, url: "https://example.com/phys101/question2" },
-      { id: 3, url: "https://example.com/phys101/question3" },
-      { id: 4, url: "https://example.com/phys101/question4" },
-      { id: 5, url: "https://example.com/phys101/question5" },
-      { id: 6, url: "https://example.com/phys101/question6" },
-      { id: 7, url: "https://example.com/phys101/question7" },
-      { id: 8, url: "https://example.com/phys101/question8" },
-      { id: 9, url: "https://example.com/phys101/question9" },
-      { id: 10, url: "https://example.com/phys101/question10" },
-      { id: 11, url: "https://example.com/phys101/question11" },
-      { id: 12, url: "https://example.com/phys101/question12" },
-      { id: 13, url: "https://example.com/phys101/question13" },
-      { id: 14, url: "https://example.com/phys101/question14" },
-      { id: 15, url: "https://example.com/phys101/question15" }
-    ],
-    solutions: [
-      { id: 1, url: "https://example.com/phys101/solution1" },
-      { id: 2, url: "https://example.com/phys101/solution2" },
-      { id: 3, url: "https://example.com/phys101/solution3" },
-      { id: 4, url: "https://example.com/phys101/solution4" },
-      { id: 5, url: "https://example.com/phys101/solution5" },
-      { id: 6, url: "https://example.com/phys101/solution6" },
-      { id: 7, url: "https://example.com/phys101/solution7" },
-      { id: 8, url: "https://example.com/phys101/solution8" },
-      { id: 9, url: "https://example.com/phys101/solution9" },
-      { id: 10, url: "https://example.com/phys101/solution10" },
-      { id: 11, url: "https://example.com/phys101/solution11" },
-      { id: 12, url: "https://example.com/phys101/solution12" },
-      { id: 13, url: "https://example.com/phys101/solution13" },
-      { id: 14, url: "https://example.com/phys101/solution14" },
-      { id: 15, url: "https://example.com/phys101/solution15" }
-    ],
-    exams: [
-      { id: 1, url: "https://example.com/phys101/exam1" },
-      { id: 2, url: "https://example.com/phys101/exam2" },
-      { id: 3, url: "https://example.com/phys101/exam3" },
-      { id: 4, url: "https://example.com/phys101/exam4" },
-      { id: 5, url: "https://example.com/phys101/exam5" },
-      { id: 6, url: "https://example.com/phys101/exam6" },
-      { id: 7, url: "https://example.com/phys101/exam7" },
-      { id: 8, url: "https://example.com/phys101/exam8" },
-      { id: 9, url: "https://example.com/phys101/exam9" },
-      { id: 10, url: "https://example.com/phys101/exam10" },
-      { id: 11, url: "https://example.com/phys101/exam11" },
-      { id: 12, url: "https://example.com/phys101/exam12" },
-      { id: 13, url: "https://example.com/phys101/exam13" },
-      { id: 14, url: "https://example.com/phys101/exam14" },
-      { id: 15, url: "https://example.com/phys101/exam15" }
-    ],
-    examSolutions: [
-      { id: 1, url: "https://example.com/phys101/exam-solution1" },
-      { id: 2, url: "https://example.com/phys101/exam-solution2" },
-      { id: 3, url: "https://example.com/phys101/exam-solution3" },
-      { id: 4, url: "https://example.com/phys101/exam-solution4" },
-      { id: 5, url: "https://example.com/phys101/exam-solution5" },
-      { id: 6, url: "https://example.com/phys101/exam-solution6" },
-      { id: 7, url: "https://example.com/phys101/exam-solution7" },
-      { id: 8, url: "https://example.com/phys101/exam-solution8" },
-      { id: 9, url: "https://example.com/phys101/exam-solution9" },
-      { id: 10, url: "https://example.com/phys101/exam-solution10" },
-      { id: 11, url: "https://example.com/phys101/exam-solution11" },
-      { id: 12, url: "https://example.com/phys101/exam-solution12" },
-      { id: 13, url: "https://example.com/phys101/exam-solution13" },
-      { id: 14, url: "https://example.com/phys101/exam-solution14" },
-      { id: 15, url: "https://example.com/phys101/exam-solution15" }
-    ],
-    rating: 4.2,
-    progress: 40
-  },
+const ADMIN_CREDENTIALS = {
+  username: 'admin',
+  password: 'admin123'
+};
 
-  // 3. تفاضل وتكامل (MATH101)
-  {
-    code: "MATH101",
-    name: "تفاضل وتكامل",
-    dept: "الرياضيات",
-    sem: 1,
-    color: "cyan",
-    icon: "∫",
-    desc: "دراسة النهايات، المشتقات، التكاملات وتطبيقاتها.",
-    difficulty: "متقدم",
-    video: "https://example.com/math101/video",
-    lectures: [
-      { id: 1, url: "https://example.com/math101/lecture1" },
-      { id: 2, url: "https://example.com/math101/lecture2" },
-      { id: 3, url: "https://example.com/math101/lecture3" },
-      { id: 4, url: "https://example.com/math101/lecture4" },
-      { id: 5, url: "https://example.com/math101/lecture5" },
-      { id: 6, url: "https://example.com/math101/lecture6" },
-      { id: 7, url: "https://example.com/math101/lecture7" },
-      { id: 8, url: "https://example.com/math101/lecture8" },
-      { id: 9, url: "https://example.com/math101/lecture9" },
-      { id: 10, url: "https://example.com/math101/lecture10" },
-      { id: 11, url: "https://example.com/math101/lecture11" },
-      { id: 12, url: "https://example.com/math101/lecture12" },
-      { id: 13, url: "https://example.com/math101/lecture13" },
-      { id: 14, url: "https://example.com/math101/lecture14" },
-      { id: 15, url: "https://example.com/math101/lecture15" }
-    ],
-    questions: [
-      { id: 1, url: "https://example.com/math101/question1" },
-      { id: 2, url: "https://example.com/math101/question2" },
-      { id: 3, url: "https://example.com/math101/question3" },
-      { id: 4, url: "https://example.com/math101/question4" },
-      { id: 5, url: "https://example.com/math101/question5" },
-      { id: 6, url: "https://example.com/math101/question6" },
-      { id: 7, url: "https://example.com/math101/question7" },
-      { id: 8, url: "https://example.com/math101/question8" },
-      { id: 9, url: "https://example.com/math101/question9" },
-      { id: 10, url: "https://example.com/math101/question10" },
-      { id: 11, url: "https://example.com/math101/question11" },
-      { id: 12, url: "https://example.com/math101/question12" },
-      { id: 13, url: "https://example.com/math101/question13" },
-      { id: 14, url: "https://example.com/math101/question14" },
-      { id: 15, url: "https://example.com/math101/question15" }
-    ],
-    solutions: [
-      { id: 1, url: "https://example.com/math101/solution1" },
-      { id: 2, url: "https://example.com/math101/solution2" },
-      { id: 3, url: "https://example.com/math101/solution3" },
-      { id: 4, url: "https://example.com/math101/solution4" },
-      { id: 5, url: "https://example.com/math101/solution5" },
-      { id: 6, url: "https://example.com/math101/solution6" },
-      { id: 7, url: "https://example.com/math101/solution7" },
-      { id: 8, url: "https://example.com/math101/solution8" },
-      { id: 9, url: "https://example.com/math101/solution9" },
-      { id: 10, url: "https://example.com/math101/solution10" },
-      { id: 11, url: "https://example.com/math101/solution11" },
-      { id: 12, url: "https://example.com/math101/solution12" },
-      { id: 13, url: "https://example.com/math101/solution13" },
-      { id: 14, url: "https://example.com/math101/solution14" },
-      { id: 15, url: "https://example.com/math101/solution15" }
-    ],
-    exams: [
-      { id: 1, url: "https://example.com/math101/exam1" },
-      { id: 2, url: "https://example.com/math101/exam2" },
-      { id: 3, url: "https://example.com/math101/exam3" },
-      { id: 4, url: "https://example.com/math101/exam4" },
-      { id: 5, url: "https://example.com/math101/exam5" },
-      { id: 6, url: "https://example.com/math101/exam6" },
-      { id: 7, url: "https://example.com/math101/exam7" },
-      { id: 8, url: "https://example.com/math101/exam8" },
-      { id: 9, url: "https://example.com/math101/exam9" },
-      { id: 10, url: "https://example.com/math101/exam10" },
-      { id: 11, url: "https://example.com/math101/exam11" },
-      { id: 12, url: "https://example.com/math101/exam12" },
-      { id: 13, url: "https://example.com/math101/exam13" },
-      { id: 14, url: "https://example.com/math101/exam14" },
-      { id: 15, url: "https://example.com/math101/exam15" }
-    ],
-    examSolutions: [
-      { id: 1, url: "https://example.com/math101/exam-solution1" },
-      { id: 2, url: "https://example.com/math101/exam-solution2" },
-      { id: 3, url: "https://example.com/math101/exam-solution3" },
-      { id: 4, url: "https://example.com/math101/exam-solution4" },
-      { id: 5, url: "https://example.com/math101/exam-solution5" },
-      { id: 6, url: "https://example.com/math101/exam-solution6" },
-      { id: 7, url: "https://example.com/math101/exam-solution7" },
-      { id: 8, url: "https://example.com/math101/exam-solution8" },
-      { id: 9, url: "https://example.com/math101/exam-solution9" },
-      { id: 10, url: "https://example.com/math101/exam-solution10" },
-      { id: 11, url: "https://example.com/math101/exam-solution11" },
-      { id: 12, url: "https://example.com/math101/exam-solution12" },
-      { id: 13, url: "https://example.com/math101/exam-solution13" },
-      { id: 14, url: "https://example.com/math101/exam-solution14" },
-      { id: 15, url: "https://example.com/math101/exam-solution15" }
-    ],
-    rating: 4.5,
-    progress: 65
-  },
-
-  // 4. استاتيكا (MECH101)
-  {
-    code: "MECH101",
-    name: "استاتيكا",
-    dept: "الميكانيكا",
-    sem: 2,
-    color: "blue",
-    icon: "⚖️",
-    desc: "توازن الأجسام الصلبة والقوى المؤثرة عليها في حالة السكون.",
-    difficulty: "متوسط",
-    video: "https://example.com/mech101/video",
-    lectures: [
-      { id: 1, url: "https://example.com/mech101/lecture1" },
-      { id: 2, url: "https://example.com/mech101/lecture2" },
-      { id: 3, url: "https://example.com/mech101/lecture3" },
-      { id: 4, url: "https://example.com/mech101/lecture4" },
-      { id: 5, url: "https://example.com/mech101/lecture5" },
-      { id: 6, url: "https://example.com/mech101/lecture6" },
-      { id: 7, url: "https://example.com/mech101/lecture7" },
-      { id: 8, url: "https://example.com/mech101/lecture8" },
-      { id: 9, url: "https://example.com/mech101/lecture9" },
-      { id: 10, url: "https://example.com/mech101/lecture10" },
-      { id: 11, url: "https://example.com/mech101/lecture11" },
-      { id: 12, url: "https://example.com/mech101/lecture12" },
-      { id: 13, url: "https://example.com/mech101/lecture13" },
-      { id: 14, url: "https://example.com/mech101/lecture14" },
-      { id: 15, url: "https://example.com/mech101/lecture15" }
-    ],
-    questions: [
-      { id: 1, url: "https://example.com/mech101/question1" },
-      { id: 2, url: "https://example.com/mech101/question2" },
-      { id: 3, url: "https://example.com/mech101/question3" },
-      { id: 4, url: "https://example.com/mech101/question4" },
-      { id: 5, url: "https://example.com/mech101/question5" },
-      { id: 6, url: "https://example.com/mech101/question6" },
-      { id: 7, url: "https://example.com/mech101/question7" },
-      { id: 8, url: "https://example.com/mech101/question8" },
-      { id: 9, url: "https://example.com/mech101/question9" },
-      { id: 10, url: "https://example.com/mech101/question10" },
-      { id: 11, url: "https://example.com/mech101/question11" },
-      { id: 12, url: "https://example.com/mech101/question12" },
-      { id: 13, url: "https://example.com/mech101/question13" },
-      { id: 14, url: "https://example.com/mech101/question14" },
-      { id: 15, url: "https://example.com/mech101/question15" }
-    ],
-    solutions: [
-      { id: 1, url: "https://example.com/mech101/solution1" },
-      { id: 2, url: "https://example.com/mech101/solution2" },
-      { id: 3, url: "https://example.com/mech101/solution3" },
-      { id: 4, url: "https://example.com/mech101/solution4" },
-      { id: 5, url: "https://example.com/mech101/solution5" },
-      { id: 6, url: "https://example.com/mech101/solution6" },
-      { id: 7, url: "https://example.com/mech101/solution7" },
-      { id: 8, url: "https://example.com/mech101/solution8" },
-      { id: 9, url: "https://example.com/mech101/solution9" },
-      { id: 10, url: "https://example.com/mech101/solution10" },
-      { id: 11, url: "https://example.com/mech101/solution11" },
-      { id: 12, url: "https://example.com/mech101/solution12" },
-      { id: 13, url: "https://example.com/mech101/solution13" },
-      { id: 14, url: "https://example.com/mech101/solution14" },
-      { id: 15, url: "https://example.com/mech101/solution15" }
-    ],
-    exams: [
-      { id: 1, url: "https://example.com/mech101/exam1" },
-      { id: 2, url: "https://example.com/mech101/exam2" },
-      { id: 3, url: "https://example.com/mech101/exam3" },
-      { id: 4, url: "https://example.com/mech101/exam4" },
-      { id: 5, url: "https://example.com/mech101/exam5" },
-      { id: 6, url: "https://example.com/mech101/exam6" },
-      { id: 7, url: "https://example.com/mech101/exam7" },
-      { id: 8, url: "https://example.com/mech101/exam8" },
-      { id: 9, url: "https://example.com/mech101/exam9" },
-      { id: 10, url: "https://example.com/mech101/exam10" },
-      { id: 11, url: "https://example.com/mech101/exam11" },
-      { id: 12, url: "https://example.com/mech101/exam12" },
-      { id: 13, url: "https://example.com/mech101/exam13" },
-      { id: 14, url: "https://example.com/mech101/exam14" },
-      { id: 15, url: "https://example.com/mech101/exam15" }
-    ],
-    examSolutions: [
-      { id: 1, url: "https://example.com/mech101/exam-solution1" },
-      { id: 2, url: "https://example.com/mech101/exam-solution2" },
-      { id: 3, url: "https://example.com/mech101/exam-solution3" },
-      { id: 4, url: "https://example.com/mech101/exam-solution4" },
-      { id: 5, url: "https://example.com/mech101/exam-solution5" },
-      { id: 6, url: "https://example.com/mech101/exam-solution6" },
-      { id: 7, url: "https://example.com/mech101/exam-solution7" },
-      { id: 8, url: "https://example.com/mech101/exam-solution8" },
-      { id: 9, url: "https://example.com/mech101/exam-solution9" },
-      { id: 10, url: "https://example.com/mech101/exam-solution10" },
-      { id: 11, url: "https://example.com/mech101/exam-solution11" },
-      { id: 12, url: "https://example.com/mech101/exam-solution12" },
-      { id: 13, url: "https://example.com/mech101/exam-solution13" },
-      { id: 14, url: "https://example.com/mech101/exam-solution14" },
-      { id: 15, url: "https://example.com/mech101/exam-solution15" }
-    ],
-    rating: 4.3,
-    progress: 55
-  },
-  
-  // 5. ديناميكا (MECH102)
-  {
-    code: "MECH102",
-    name: "ديناميكا",
-    dept: "الميكانيكا",
-    sem: 2,
-    color: "red",
-    icon: "🚀",
-    desc: "دراسة حركة الأجسام وتأثير القوى عليها (الحركة، السرعة، التسارع).",
-    difficulty: "متقدم",
-    video: "https://example.com/mech102/video",
-    lectures: [
-      { id: 1, url: "https://example.com/mech102/lecture1" },
-      { id: 2, url: "https://example.com/mech102/lecture2" },
-      { id: 3, url: "https://example.com/mech102/lecture3" },
-      { id: 4, url: "https://example.com/mech102/lecture4" },
-      { id: 5, url: "https://example.com/mech102/lecture5" },
-      { id: 6, url: "https://example.com/mech102/lecture6" },
-      { id: 7, url: "https://example.com/mech102/lecture7" },
-      { id: 8, url: "https://example.com/mech102/lecture8" },
-      { id: 9, url: "https://example.com/mech102/lecture9" },
-      { id: 10, url: "https://example.com/mech102/lecture10" },
-      { id: 11, url: "https://example.com/mech102/lecture11" },
-      { id: 12, url: "https://example.com/mech102/lecture12" },
-      { id: 13, url: "https://example.com/mech102/lecture13" },
-      { id: 14, url: "https://example.com/mech102/lecture14" },
-      { id: 15, url: "https://example.com/mech102/lecture15" }
-    ],
-    questions: [
-      { id: 1, url: "https://example.com/mech102/question1" },
-      { id: 2, url: "https://example.com/mech102/question2" },
-      { id: 3, url: "https://example.com/mech102/question3" },
-      { id: 4, url: "https://example.com/mech102/question4" },
-      { id: 5, url: "https://example.com/mech102/question5" },
-      { id: 6, url: "https://example.com/mech102/question6" },
-      { id: 7, url: "https://example.com/mech102/question7" },
-      { id: 8, url: "https://example.com/mech102/question8" },
-      { id: 9, url: "https://example.com/mech102/question9" },
-      { id: 10, url: "https://example.com/mech102/question10" },
-      { id: 11, url: "https://example.com/mech102/question11" },
-      { id: 12, url: "https://example.com/mech102/question12" },
-      { id: 13, url: "https://example.com/mech102/question13" },
-      { id: 14, url: "https://example.com/mech102/question14" },
-      { id: 15, url: "https://example.com/mech102/question15" }
-    ],
-    solutions: [
-      { id: 1, url: "https://example.com/mech102/solution1" },
-      { id: 2, url: "https://example.com/mech102/solution2" },
-      { id: 3, url: "https://example.com/mech102/solution3" },
-      { id: 4, url: "https://example.com/mech102/solution4" },
-      { id: 5, url: "https://example.com/mech102/solution5" },
-      { id: 6, url: "https://example.com/mech102/solution6" },
-      { id: 7, url: "https://example.com/mech102/solution7" },
-      { id: 8, url: "https://example.com/mech102/solution8" },
-      { id: 9, url: "https://example.com/mech102/solution9" },
-      { id: 10, url: "https://example.com/mech102/solution10" },
-      { id: 11, url: "https://example.com/mech102/solution11" },
-      { id: 12, url: "https://example.com/mech102/solution12" },
-      { id: 13, url: "https://example.com/mech102/solution13" },
-      { id: 14, url: "https://example.com/mech102/solution14" },
-      { id: 15, url: "https://example.com/mech102/solution15" }
-    ],
-    exams: [
-      { id: 1, url: "https://example.com/mech102/exam1" },
-      { id: 2, url: "https://example.com/mech102/exam2" },
-      { id: 3, url: "https://example.com/mech102/exam3" },
-      { id: 4, url: "https://example.com/mech102/exam4" },
-      { id: 5, url: "https://example.com/mech102/exam5" },
-      { id: 6, url: "https://example.com/mech102/exam6" },
-      { id: 7, url: "https://example.com/mech102/exam7" },
-      { id: 8, url: "https://example.com/mech102/exam8" },
-      { id: 9, url: "https://example.com/mech102/exam9" },
-      { id: 10, url: "https://example.com/mech102/exam10" },
-      { id: 11, url: "https://example.com/mech102/exam11" },
-      { id: 12, url: "https://example.com/mech102/exam12" },
-      { id: 13, url: "https://example.com/mech102/exam13" },
-      { id: 14, url: "https://example.com/mech102/exam14" },
-      { id: 15, url: "https://example.com/mech102/exam15" }
-    ],
-    examSolutions: [
-      { id: 1, url: "https://example.com/mech102/exam-solution1" },
-      { id: 2, url: "https://example.com/mech102/exam-solution2" },
-      { id: 3, url: "https://example.com/mech102/exam-solution3" },
-      { id: 4, url: "https://example.com/mech102/exam-solution4" },
-      { id: 5, url: "https://example.com/mech102/exam-solution5" },
-      { id: 6, url: "https://example.com/mech102/exam-solution6" },
-      { id: 7, url: "https://example.com/mech102/exam-solution7" },
-      { id: 8, url: "https://example.com/mech102/exam-solution8" },
-      { id: 9, url: "https://example.com/mech102/exam-solution9" },
-      { id: 10, url: "https://example.com/mech102/exam-solution10" },
-      { id: 11, url: "https://example.com/mech102/exam-solution11" },
-      { id: 12, url: "https://example.com/mech102/exam-solution12" },
-      { id: 13, url: "https://example.com/mech102/exam-solution13" },
-      { id: 14, url: "https://example.com/mech102/exam-solution14" },
-      { id: 15, url: "https://example.com/mech102/exam-solution15" }
-    ],
-    rating: 4.7,
-    progress: 30
-  },
-
-  // 6. جبر (MATH102)
-  {
-    code: "MATH102",
-    name: "جبر",
-    dept: "الرياضيات",
-    sem: 1,
-    color: "orange",
-    icon: "𝑥",
-    desc: "دراسة المعادلات الخطية، المصفوفات، والمحددات والمتجهات.",
-    difficulty: "متوسط",
-    video: "https://example.com/math102/video",
-    lectures: [
-      { id: 1, url: "https://example.com/math102/lecture1" },
-      { id: 2, url: "https://example.com/math102/lecture2" },
-      { id: 3, url: "https://example.com/math102/lecture3" },
-      { id: 4, url: "https://example.com/math102/lecture4" },
-      { id: 5, url: "https://example.com/math102/lecture5" },
-      { id: 6, url: "https://example.com/math102/lecture6" },
-      { id: 7, url: "https://example.com/math102/lecture7" },
-      { id: 8, url: "https://example.com/math102/lecture8" },
-      { id: 9, url: "https://example.com/math102/lecture9" },
-      { id: 10, url: "https://example.com/math102/lecture10" },
-      { id: 11, url: "https://example.com/math102/lecture11" },
-      { id: 12, url: "https://example.com/math102/lecture12" },
-      { id: 13, url: "https://example.com/math102/lecture13" },
-      { id: 14, url: "https://example.com/math102/lecture14" },
-      { id: 15, url: "https://example.com/math102/lecture15" }
-    ],
-    questions: [
-      { id: 1, url: "https://example.com/math102/question1" },
-      { id: 2, url: "https://example.com/math102/question2" },
-      { id: 3, url: "https://example.com/math102/question3" },
-      { id: 4, url: "https://example.com/math102/question4" },
-      { id: 5, url: "https://example.com/math102/question5" },
-      { id: 6, url: "https://example.com/math102/question6" },
-      { id: 7, url: "https://example.com/math102/question7" },
-      { id: 8, url: "https://example.com/math102/question8" },
-      { id: 9, url: "https://example.com/math102/question9" },
-      { id: 10, url: "https://example.com/math102/question10" },
-      { id: 11, url: "https://example.com/math102/question11" },
-      { id: 12, url: "https://example.com/math102/question12" },
-      { id: 13, url: "https://example.com/math102/question13" },
-      { id: 14, url: "https://example.com/math102/question14" },
-      { id: 15, url: "https://example.com/math102/question15" }
-    ],
-    solutions: [
-      { id: 1, url: "https://example.com/math102/solution1" },
-      { id: 2, url: "https://example.com/math102/solution2" },
-      { id: 3, url: "https://example.com/math102/solution3" },
-      { id: 4, url: "https://example.com/math102/solution4" },
-      { id: 5, url: "https://example.com/math102/solution5" },
-      { id: 6, url: "https://example.com/math102/solution6" },
-      { id: 7, url: "https://example.com/math102/solution7" },
-      { id: 8, url: "https://example.com/math102/solution8" },
-      { id: 9, url: "https://example.com/math102/solution9" },
-      { id: 10, url: "https://example.com/math102/solution10" },
-      { id: 11, url: "https://example.com/math102/solution11" },
-      { id: 12, url: "https://example.com/math102/solution12" },
-      { id: 13, url: "https://example.com/math102/solution13" },
-      { id: 14, url: "https://example.com/math102/solution14" },
-      { id: 15, url: "https://example.com/math102/solution15" }
-    ],
-    exams: [
-      { id: 1, url: "https://example.com/math102/exam1" },
-      { id: 2, url: "https://example.com/math102/exam2" },
-      { id: 3, url: "https://example.com/math102/exam3" },
-      { id: 4, url: "https://example.com/math102/exam4" },
-      { id: 5, url: "https://example.com/math102/exam5" },
-      { id: 6, url: "https://example.com/math102/exam6" },
-      { id: 7, url: "https://example.com/math102/exam7" },
-      { id: 8, url: "https://example.com/math102/exam8" },
-      { id: 9, url: "https://example.com/math102/exam9" },
-      { id: 10, url: "https://example.com/math102/exam10" },
-      { id: 11, url: "https://example.com/math102/exam11" },
-      { id: 12, url: "https://example.com/math102/exam12" },
-      { id: 13, url: "https://example.com/math102/exam13" },
-      { id: 14, url: "https://example.com/math102/exam14" },
-      { id: 15, url: "https://example.com/math102/exam15" }
-    ],
-    examSolutions: [
-      { id: 1, url: "https://example.com/math102/exam-solution1" },
-      { id: 2, url: "https://example.com/math102/exam-solution2" },
-      { id: 3, url: "https://example.com/math102/exam-solution3" },
-      { id: 4, url: "https://example.com/math102/exam-solution4" },
-      { id: 5, url: "https://example.com/math102/exam-solution5" },
-      { id: 6, url: "https://example.com/math102/exam-solution6" },
-      { id: 7, url: "https://example.com/math102/exam-solution7" },
-      { id: 8, url: "https://example.com/math102/exam-solution8" },
-      { id: 9, url: "https://example.com/math102/exam-solution9" },
-      { id: 10, url: "https://example.com/math102/exam-solution10" },
-      { id: 11, url: "https://example.com/math102/exam-solution11" },
-      { id: 12, url: "https://example.com/math102/exam-solution12" },
-      { id: 13, url: "https://example.com/math102/exam-solution13" },
-      { id: 14, url: "https://example.com/math102/exam-solution14" },
-      { id: 15, url: "https://example.com/math102/exam-solution15" }
-    ],
-    rating: 4.0,
-    progress: 75
-  },
-
-  // 7. رسم هندسي (DRAW101)
-  {
-    code: "DRAW101",
-    name: "رسم هندسي",
-    dept: "الرسم الهندسي",
-    sem: 1,
-    color: "yellow",
-    icon: "📐",
-    desc: "أساسيات الإسقاط، التوقعات المتعامدة، والمساقط والرسم المجسم.",
-    difficulty: "متوسط",
-    video: "https://example.com/draw101/video",
-    lectures: [
-      { id: 1, url: "https://example.com/draw101/lecture1" },
-      { id: 2, url: "https://example.com/draw101/lecture2" },
-      { id: 3, url: "https://example.com/draw101/lecture3" },
-      { id: 4, url: "https://example.com/draw101/lecture4" },
-      { id: 5, url: "https://example.com/draw101/lecture5" },
-      { id: 6, url: "https://example.com/draw101/lecture6" },
-      { id: 7, url: "https://example.com/draw101/lecture7" },
-      { id: 8, url: "https://example.com/draw101/lecture8" },
-      { id: 9, url: "https://example.com/draw101/lecture9" },
-      { id: 10, url: "https://example.com/draw101/lecture10" },
-      { id: 11, url: "https://example.com/draw101/lecture11" },
-      { id: 12, url: "https://example.com/draw101/lecture12" },
-      { id: 13, url: "https://example.com/draw101/lecture13" },
-      { id: 14, url: "https://example.com/draw101/lecture14" },
-      { id: 15, url: "https://example.com/draw101/lecture15" }
-    ],
-    questions: [
-      { id: 1, url: "https://example.com/draw101/question1" },
-      { id: 2, url: "https://example.com/draw101/question2" },
-      { id: 3, url: "https://example.com/draw101/question3" },
-      { id: 4, url: "https://example.com/draw101/question4" },
-      { id: 5, url: "https://example.com/draw101/question5" },
-      { id: 6, url: "https://example.com/draw101/question6" },
-      { id: 7, url: "https://example.com/draw101/question7" },
-      { id: 8, url: "https://example.com/draw101/question8" },
-      { id: 9, url: "https://example.com/draw101/question9" },
-      { id: 10, url: "https://example.com/draw101/question10" },
-      { id: 11, url: "https://example.com/draw101/question11" },
-      { id: 12, url: "https://example.com/draw101/question12" },
-      { id: 13, url: "https://example.com/draw101/question13" },
-      { id: 14, url: "https://example.com/draw101/question14" },
-      { id: 15, url: "https://example.com/draw101/question15" }
-    ],
-    solutions: [
-      { id: 1, url: "https://example.com/draw101/solution1" },
-      { id: 2, url: "https://example.com/draw101/solution2" },
-      { id: 3, url: "https://example.com/draw101/solution3" },
-      { id: 4, url: "https://example.com/draw101/solution4" },
-      { id: 5, url: "https://example.com/draw101/solution5" },
-      { id: 6, url: "https://example.com/draw101/solution6" },
-      { id: 7, url: "https://example.com/draw101/solution7" },
-      { id: 8, url: "https://example.com/draw101/solution8" },
-      { id: 9, url: "https://example.com/draw101/solution9" },
-      { id: 10, url: "https://example.com/draw101/solution10" },
-      { id: 11, url: "https://example.com/draw101/solution11" },
-      { id: 12, url: "https://example.com/draw101/solution12" },
-      { id: 13, url: "https://example.com/draw101/solution13" },
-      { id: 14, url: "https://example.com/draw101/solution14" },
-      { id: 15, url: "https://example.com/draw101/solution15" }
-    ],
-    exams: [
-      { id: 1, url: "https://example.com/draw101/exam1" },
-      { id: 2, url: "https://example.com/draw101/exam2" },
-      { id: 3, url: "https://example.com/draw101/exam3" },
-      { id: 4, url: "https://example.com/draw101/exam4" },
-      { id: 5, url: "https://example.com/draw101/exam5" },
-      { id: 6, url: "https://example.com/draw101/exam6" },
-      { id: 7, url: "https://example.com/draw101/exam7" },
-      { id: 8, url: "https://example.com/draw101/exam8" },
-      { id: 9, url: "https://example.com/draw101/exam9" },
-      { id: 10, url: "https://example.com/draw101/exam10" },
-      { id: 11, url: "https://example.com/draw101/exam11" },
-      { id: 12, url: "https://example.com/draw101/exam12" },
-      { id: 13, url: "https://example.com/draw101/exam13" },
-      { id: 14, url: "https://example.com/draw101/exam14" },
-      { id: 15, url: "https://example.com/draw101/exam15" }
-    ],
-    examSolutions: [
-      { id: 1, url: "https://example.com/draw101/exam-solution1" },
-      { id: 2, url: "https://example.com/draw101/exam-solution2" },
-      { id: 3, url: "https://example.com/draw101/exam-solution3" },
-      { id: 4, url: "https://example.com/draw101/exam-solution4" },
-      { id: 5, url: "https://example.com/draw101/exam-solution5" },
-      { id: 6, url: "https://example.com/draw101/exam-solution6" },
-      { id: 7, url: "https://example.com/draw101/exam-solution7" },
-      { id: 8, url: "https://example.com/draw101/exam-solution8" },
-      { id: 9, url: "https://example.com/draw101/exam-solution9" },
-      { id: 10, url: "https://example.com/draw101/exam-solution10" },
-      { id: 11, url: "https://example.com/draw101/exam-solution11" },
-      { id: 12, url: "https://example.com/draw101/exam-solution12" },
-      { id: 13, url: "https://example.com/draw101/exam-solution13" },
-      { id: 14, url: "https://example.com/draw101/exam-solution14" },
-      { id: 15, url: "https://example.com/draw101/exam-solution15" }
-    ],
-    rating: 4.0,
-    progress: 90
-  },
-
-  // 8. انجليزي (LANG101)
-  {
-    code: "LANG101",
-    name: "لغة إنجليزية",
-    dept: "لغات",
-    sem: 1,
-    color: "indigo",
-    icon: "🔤",
-    desc: "تعلم أساسيات اللغة الإنجليزية التقنية والمصطلحات الهندسية.",
-    difficulty: "سهل",
-    video: "https://example.com/lang101/video",
-    lectures: [
-      { id: 1, url: "https://example.com/lang101/lecture1" },
-      { id: 2, url: "https://example.com/lang101/lecture2" },
-      { id: 3, url: "https://example.com/lang101/lecture3" },
-      { id: 4, url: "https://example.com/lang101/lecture4" },
-      { id: 5, url: "https://example.com/lang101/lecture5" },
-      { id: 6, url: "https://example.com/lang101/lecture6" },
-      { id: 7, url: "https://example.com/lang101/lecture7" },
-      { id: 8, url: "https://example.com/lang101/lecture8" },
-      { id: 9, url: "https://example.com/lang101/lecture9" },
-      { id: 10, url: "https://example.com/lang101/lecture10" },
-      { id: 11, url: "https://example.com/lang101/lecture11" },
-      { id: 12, url: "https://example.com/lang101/lecture12" },
-      { id: 13, url: "https://example.com/lang101/lecture13" },
-      { id: 14, url: "https://example.com/lang101/lecture14" },
-      { id: 15, url: "https://example.com/lang101/lecture15" }
-    ],
-    questions: [
-      { id: 1, url: "https://example.com/lang101/question1" },
-      { id: 2, url: "https://example.com/lang101/question2" },
-      { id: 3, url: "https://example.com/lang101/question3" },
-      { id: 4, url: "https://example.com/lang101/question4" },
-      { id: 5, url: "https://example.com/lang101/question5" },
-      { id: 6, url: "https://example.com/lang101/question6" },
-      { id: 7, url: "https://example.com/lang101/question7" },
-      { id: 8, url: "https://example.com/lang101/question8" },
-      { id: 9, url: "https://example.com/lang101/question9" },
-      { id: 10, url: "https://example.com/lang101/question10" },
-      { id: 11, url: "https://example.com/lang101/question11" },
-      { id: 12, url: "https://example.com/lang101/question12" },
-      { id: 13, url: "https://example.com/lang101/question13" },
-      { id: 14, url: "https://example.com/lang101/question14" },
-      { id: 15, url: "https://example.com/lang101/question15" }
-    ],
-    solutions: [
-      { id: 1, url: "https://example.com/lang101/solution1" },
-      { id: 2, url: "https://example.com/lang101/solution2" },
-      { id: 3, url: "https://example.com/lang101/solution3" },
-      { id: 4, url: "https://example.com/lang101/solution4" },
-      { id: 5, url: "https://example.com/lang101/solution5" },
-      { id: 6, url: "https://example.com/lang101/solution6" },
-      { id: 7, url: "https://example.com/lang101/solution7" },
-      { id: 8, url: "https://example.com/lang101/solution8" },
-      { id: 9, url: "https://example.com/lang101/solution9" },
-      { id: 10, url: "https://example.com/lang101/solution10" },
-      { id: 11, url: "https://example.com/lang101/solution11" },
-      { id: 12, url: "https://example.com/lang101/solution12" },
-      { id: 13, url: "https://example.com/lang101/solution13" },
-      { id: 14, url: "https://example.com/lang101/solution14" },
-      { id: 15, url: "https://example.com/lang101/solution15" }
-    ],
-    exams: [
-      { id: 1, url: "https://example.com/lang101/exam1" },
-      { id: 2, url: "https://example.com/lang101/exam2" },
-      { id: 3, url: "https://example.com/lang101/exam3" },
-      { id: 4, url: "https://example.com/lang101/exam4" },
-      { id: 5, url: "https://example.com/lang101/exam5" },
-      { id: 6, url: "https://example.com/lang101/exam6" },
-      { id: 7, url: "https://example.com/lang101/exam7" },
-      { id: 8, url: "https://example.com/lang101/exam8" },
-      { id: 9, url: "https://example.com/lang101/exam9" },
-      { id: 10, url: "https://example.com/lang101/exam10" },
-      { id: 11, url: "https://example.com/lang101/exam11" },
-      { id: 12, url: "https://example.com/lang101/exam12" },
-      { id: 13, url: "https://example.com/lang101/exam13" },
-      { id: 14, url: "https://example.com/lang101/exam14" },
-      { id: 15, url: "https://example.com/lang101/exam15" }
-    ],
-    examSolutions: [
-      { id: 1, url: "https://example.com/lang101/exam-solution1" },
-      { id: 2, url: "https://example.com/lang101/exam-solution2" },
-      { id: 3, url: "https://example.com/lang101/exam-solution3" },
-      { id: 4, url: "https://example.com/lang101/exam-solution4" },
-      { id: 5, url: "https://example.com/lang101/exam-solution5" },
-      { id: 6, url: "https://example.com/lang101/exam-solution6" },
-      { id: 7, url: "https://example.com/lang101/exam-solution7" },
-      { id: 8, url: "https://example.com/lang101/exam-solution8" },
-      { id: 9, url: "https://example.com/lang101/exam-solution9" },
-      { id: 10, url: "https://example.com/lang101/exam-solution10" },
-      { id: 11, url: "https://example.com/lang101/exam-solution11" },
-      { id: 12, url: "https://example.com/lang101/exam-solution12" },
-      { id: 13, url: "https://example.com/lang101/exam-solution13" },
-      { id: 14, url: "https://example.com/lang101/exam-solution14" },
-      { id: 15, url: "https://example.com/lang101/exam-solution15" }
-    ],
-    rating: 3.9,
-    progress: 85
-  },
-
-  // 9. تاريخ هندسي (HIST101)
-  {
-    code: "HIST101",
-    name: "تاريخ هندسي",
-    dept: "عام",
-    sem: 1,
-    color: "teal",
-    icon: "🏛️",
-    desc: "دراسة تاريخ التطور الهندسي والحضارات والاختراعات الهندسية.",
-    difficulty: "سهل",
-    video: "https://example.com/hist101/video",
-    lectures: [
-      { id: 1, url: "https://example.com/hist101/lecture1" },
-      { id: 2, url: "https://example.com/hist101/lecture2" },
-      { id: 3, url: "https://example.com/hist101/lecture3" },
-      { id: 4, url: "https://example.com/hist101/lecture4" },
-      { id: 5, url: "https://example.com/hist101/lecture5" },
-      { id: 6, url: "https://example.com/hist101/lecture6" },
-      { id: 7, url: "https://example.com/hist101/lecture7" },
-      { id: 8, url: "https://example.com/hist101/lecture8" },
-      { id: 9, url: "https://example.com/hist101/lecture9" },
-      { id: 10, url: "https://example.com/hist101/lecture10" },
-      { id: 11, url: "https://example.com/hist101/lecture11" },
-      { id: 12, url: "https://example.com/hist101/lecture12" },
-      { id: 13, url: "https://example.com/hist101/lecture13" },
-      { id: 14, url: "https://example.com/hist101/lecture14" },
-      { id: 15, url: "https://example.com/hist101/lecture15" }
-    ],
-    questions: [
-      { id: 1, url: "https://example.com/hist101/question1" },
-      { id: 2, url: "https://example.com/hist101/question2" },
-      { id: 3, url: "https://example.com/hist101/question3" },
-      { id: 4, url: "https://example.com/hist101/question4" },
-      { id: 5, url: "https://example.com/hist101/question5" },
-      { id: 6, url: "https://example.com/hist101/question6" },
-      { id: 7, url: "https://example.com/hist101/question7" },
-      { id: 8, url: "https://example.com/hist101/question8" },
-      { id: 9, url: "https://example.com/hist101/question9" },
-      { id: 10, url: "https://example.com/hist101/question10" },
-      { id: 11, url: "https://example.com/hist101/question11" },
-      { id: 12, url: "https://example.com/hist101/question12" },
-      { id: 13, url: "https://example.com/hist101/question13" },
-      { id: 14, url: "https://example.com/hist101/question14" },
-      { id: 15, url: "https://example.com/hist101/question15" }
-    ],
-    solutions: [
-      { id: 1, url: "https://example.com/hist101/solution1" },
-      { id: 2, url: "https://example.com/hist101/solution2" },
-      { id: 3, url: "https://example.com/hist101/solution3" },
-      { id: 4, url: "https://example.com/hist101/solution4" },
-      { id: 5, url: "https://example.com/hist101/solution5" },
-      { id: 6, url: "https://example.com/hist101/solution6" },
-      { id: 7, url: "https://example.com/hist101/solution7" },
-      { id: 8, url: "https://example.com/hist101/solution8" },
-      { id: 9, url: "https://example.com/hist101/solution9" },
-      { id: 10, url: "https://example.com/hist101/solution10" },
-      { id: 11, url: "https://example.com/hist101/solution11" },
-      { id: 12, url: "https://example.com/hist101/solution12" },
-      { id: 13, url: "https://example.com/hist101/solution13" },
-      { id: 14, url: "https://example.com/hist101/solution14" },
-      { id: 15, url: "https://example.com/hist101/solution15" }
-    ],
-    exams: [
-      { id: 1, url: "https://example.com/hist101/exam1" },
-      { id: 2, url: "https://example.com/hist101/exam2" },
-      { id: 3, url: "https://example.com/hist101/exam3" },
-      { id: 4, url: "https://example.com/hist101/exam4" },
-      { id: 5, url: "https://example.com/hist101/exam5" },
-      { id: 6, url: "https://example.com/hist101/exam6" },
-      { id: 7, url: "https://example.com/hist101/exam7" },
-      { id: 8, url: "https://example.com/hist101/exam8" },
-      { id: 9, url: "https://example.com/hist101/exam9" },
-      { id: 10, url: "https://example.com/hist101/exam10" },
-      { id: 11, url: "https://example.com/hist101/exam11" },
-      { id: 12, url: "https://example.com/hist101/exam12" },
-      { id: 13, url: "https://example.com/hist101/exam13" },
-      { id: 14, url: "https://example.com/hist101/exam14" },
-      { id: 15, url: "https://example.com/hist101/exam15" }
-    ],
-    examSolutions: [
-      { id: 1, url: "https://example.com/hist101/exam-solution1" },
-      { id: 2, url: "https://example.com/hist101/exam-solution2" },
-      { id: 3, url: "https://example.com/hist101/exam-solution3" },
-      { id: 4, url: "https://example.com/hist101/exam-solution4" },
-      { id: 5, url: "https://example.com/hist101/exam-solution5" },
-      { id: 6, url: "https://example.com/hist101/exam-solution6" },
-      { id: 7, url: "https://example.com/hist101/exam-solution7" },
-      { id: 8, url: "https://example.com/hist101/exam-solution8" },
-      { id: 9, url: "https://example.com/hist101/exam-solution9" },
-      { id: 10, url: "https://example.com/hist101/exam-solution10" },
-      { id: 11, url: "https://example.com/hist101/exam-solution11" },
-      { id: 12, url: "https://example.com/hist101/exam-solution12" },
-      { id: 13, url: "https://example.com/hist101/exam-solution13" },
-      { id: 14, url: "https://example.com/hist101/exam-solution14" },
-      { id: 15, url: "https://example.com/hist101/exam-solution15" }
-    ],
-    rating: 3.7,
-    progress: 95
-  },
-
-  // 10. إنتاج (PROD101)
-  {
-    code: "PROD101",
-    name: "إنتاج",
-    dept: "الإنتاج",
-    sem: 3,
-    color: "emerald",
-    icon: "🏭",
-    desc: "دراسة عمليات التصنيع والإنتاج والتحكم في الجودة.",
-    difficulty: "متوسط",
-    video: "https://example.com/prod101/video",
-    lectures: [
-      { id: 1, url: "https://example.com/prod101/lecture1" },
-      { id: 2, url: "https://example.com/prod101/lecture2" },
-      { id: 3, url: "https://example.com/prod101/lecture3" },
-      { id: 4, url: "https://example.com/prod101/lecture4" },
-      { id: 5, url: "https://example.com/prod101/lecture5" },
-      { id: 6, url: "https://example.com/prod101/lecture6" },
-      { id: 7, url: "https://example.com/prod101/lecture7" },
-      { id: 8, url: "https://example.com/prod101/lecture8" },
-      { id: 9, url: "https://example.com/prod101/lecture9" },
-      { id: 10, url: "https://example.com/prod101/lecture10" },
-      { id: 11, url: "https://example.com/prod101/lecture11" },
-      { id: 12, url: "https://example.com/prod101/lecture12" },
-      { id: 13, url: "https://example.com/prod101/lecture13" },
-      { id: 14, url: "https://example.com/prod101/lecture14" },
-      { id: 15, url: "https://example.com/prod101/lecture15" }
-    ],
-    questions: [
-      { id: 1, url: "https://example.com/prod101/question1" },
-      { id: 2, url: "https://example.com/prod101/question2" },
-      { id: 3, url: "https://example.com/prod101/question3" },
-      { id: 4, url: "https://example.com/prod101/question4" },
-      { id: 5, url: "https://example.com/prod101/question5" },
-      { id: 6, url: "https://example.com/prod101/question6" },
-      { id: 7, url: "https://example.com/prod101/question7" },
-      { id: 8, url: "https://example.com/prod101/question8" },
-      { id: 9, url: "https://example.com/prod101/question9" },
-      { id: 10, url: "https://example.com/prod101/question10" },
-      { id: 11, url: "https://example.com/prod101/question11" },
-      { id: 12, url: "https://example.com/prod101/question12" },
-      { id: 13, url: "https://example.com/prod101/question13" },
-      { id: 14, url: "https://example.com/prod101/question14" },
-      { id: 15, url: "https://example.com/prod101/question15" }
-    ],
-    solutions: [
-      { id: 1, url: "https://example.com/prod101/solution1" },
-      { id: 2, url: "https://example.com/prod101/solution2" },
-      { id: 3, url: "https://example.com/prod101/solution3" },
-      { id: 4, url: "https://example.com/prod101/solution4" },
-      { id: 5, url: "https://example.com/prod101/solution5" },
-      { id: 6, url: "https://example.com/prod101/solution6" },
-      { id: 7, url: "https://example.com/prod101/solution7" },
-      { id: 8, url: "https://example.com/prod101/solution8" },
-      { id: 9, url: "https://example.com/prod101/solution9" },
-      { id: 10, url: "https://example.com/prod101/solution10" },
-      { id: 11, url: "https://example.com/prod101/solution11" },
-      { id: 12, url: "https://example.com/prod101/solution12" },
-      { id: 13, url: "https://example.com/prod101/solution13" },
-      { id: 14, url: "https://example.com/prod101/solution14" },
-      { id: 15, url: "https://example.com/prod101/solution15" }
-    ],
-    exams: [
-      { id: 1, url: "https://example.com/prod101/exam1" },
-      { id: 2, url: "https://example.com/prod101/exam2" },
-      { id: 3, url: "https://example.com/prod101/exam3" },
-      { id: 4, url: "https://example.com/prod101/exam4" },
-      { id: 5, url: "https://example.com/prod101/exam5" },
-      { id: 6, url: "https://example.com/prod101/exam6" },
-      { id: 7, url: "https://example.com/prod101/exam7" },
-      { id: 8, url: "https://example.com/prod101/exam8" },
-      { id: 9, url: "https://example.com/prod101/exam9" },
-      { id: 10, url: "https://example.com/prod101/exam10" },
-      { id: 11, url: "https://example.com/prod101/exam11" },
-      { id: 12, url: "https://example.com/prod101/exam12" },
-      { id: 13, url: "https://example.com/prod101/exam13" },
-      { id: 14, url: "https://example.com/prod101/exam14" },
-      { id: 15, url: "https://example.com/prod101/exam15" }
-    ],
-    examSolutions: [
-      { id: 1, url: "https://example.com/prod101/exam-solution1" },
-      { id: 2, url: "https://example.com/prod101/exam-solution2" },
-      { id: 3, url: "https://example.com/prod101/exam-solution3" },
-      { id: 4, url: "https://example.com/prod101/exam-solution4" },
-      { id: 5, url: "https://example.com/prod101/exam-solution5" },
-      { id: 6, url: "https://example.com/prod101/exam-solution6" },
-      { id: 7, url: "https://example.com/prod101/exam-solution7" },
-      { id: 8, url: "https://example.com/prod101/exam-solution8" },
-      { id: 9, url: "https://example.com/prod101/exam-solution9" },
-      { id: 10, url: "https://example.com/prod101/exam-solution10" },
-      { id: 11, url: "https://example.com/prod101/exam-solution11" },
-      { id: 12, url: "https://example.com/prod101/exam-solution12" },
-      { id: 13, url: "https://example.com/prod101/exam-solution13" },
-      { id: 14, url: "https://example.com/prod101/exam-solution14" },
-      { id: 15, url: "https://example.com/prod101/exam-solution15" }
-    ],
-    rating: 4.1,
-    progress: 45
-  },
-
-  // 11. علوم حاسب (COMP101)
-  {
-    code: "COMP101",
-    name: "علوم حاسب",
-    dept: "علوم الحاسب",
-    sem: 1,
-    color: "pink",
-    icon: "💻",
-    desc: "مقدمة في البرمجة والخوارزميات وهياكل البيانات.",
-    difficulty: "متوسط",
-    video: "https://example.com/comp101/video",
-    lectures: [
-      { id: 1, url: "https://example.com/comp101/lecture1" },
-      { id: 2, url: "https://example.com/comp101/lecture2" },
-      { id: 3, url: "https://example.com/comp101/lecture3" },
-      { id: 4, url: "https://example.com/comp101/lecture4" },
-      { id: 5, url: "https://example.com/comp101/lecture5" },
-      { id: 6, url: "https://example.com/comp101/lecture6" },
-      { id: 7, url: "https://example.com/comp101/lecture7" },
-      { id: 8, url: "https://example.com/comp101/lecture8" },
-      { id: 9, url: "https://example.com/comp101/lecture9" },
-      { id: 10, url: "https://example.com/comp101/lecture10" },
-      { id: 11, url: "https://example.com/comp101/lecture11" },
-      { id: 12, url: "https://example.com/comp101/lecture12" },
-      { id: 13, url: "https://example.com/comp101/lecture13" },
-      { id: 14, url: "https://example.com/comp101/lecture14" },
-      { id: 15, url: "https://example.com/comp101/lecture15" }
-    ],
-    questions: [
-      { id: 1, url: "https://example.com/comp101/question1" },
-      { id: 2, url: "https://example.com/comp101/question2" },
-      { id: 3, url: "https://example.com/comp101/question3" },
-      { id: 4, url: "https://example.com/comp101/question4" },
-      { id: 5, url: "https://example.com/comp101/question5" },
-      { id: 6, url: "https://example.com/comp101/question6" },
-      { id: 7, url: "https://example.com/comp101/question7" },
-      { id: 8, url: "https://example.com/comp101/question8" },
-      { id: 9, url: "https://example.com/comp101/question9" },
-      { id: 10, url: "https://example.com/comp101/question10" },
-      { id: 11, url: "https://example.com/comp101/question11" },
-      { id: 12, url: "https://example.com/comp101/question12" },
-      { id: 13, url: "https://example.com/comp101/question13" },
-      { id: 14, url: "https://example.com/comp101/question14" },
-      { id: 15, url: "https://example.com/comp101/question15" }
-    ],
-    solutions: [
-      { id: 1, url: "https://example.com/comp101/solution1" },
-      { id: 2, url: "https://example.com/comp101/solution2" },
-      { id: 3, url: "https://example.com/comp101/solution3" },
-      { id: 4, url: "https://example.com/comp101/solution4" },
-      { id: 5, url: "https://example.com/comp101/solution5" },
-      { id: 6, url: "https://example.com/comp101/solution6" },
-      { id: 7, url: "https://example.com/comp101/solution7" },
-      { id: 8, url: "https://example.com/comp101/solution8" },
-      { id: 9, url: "https://example.com/comp101/solution9" },
-      { id: 10, url: "https://example.com/comp101/solution10" },
-      { id: 11, url: "https://example.com/comp101/solution11" },
-      { id: 12, url: "https://example.com/comp101/solution12" },
-      { id: 13, url: "https://example.com/comp101/solution13" },
-      { id: 14, url: "https://example.com/comp101/solution14" },
-      { id: 15, url: "https://example.com/comp101/solution15" }
-    ],
-    exams: [
-      { id: 1, url: "https://example.com/comp101/exam1" },
-      { id: 2, url: "https://example.com/comp101/exam2" },
-      { id: 3, url: "https://example.com/comp101/exam3" },
-      { id: 4, url: "https://example.com/comp101/exam4" },
-      { id: 5, url: "https://example.com/comp101/exam5" },
-      { id: 6, url: "https://example.com/comp101/exam6" },
-      { id: 7, url: "https://example.com/comp101/exam7" },
-      { id: 8, url: "https://example.com/comp101/exam8" },
-      { id: 9, url: "https://example.com/comp101/exam9" },
-      { id: 10, url: "https://example.com/comp101/exam10" },
-      { id: 11, url: "https://example.com/comp101/exam11" },
-      { id: 12, url: "https://example.com/comp101/exam12" },
-      { id: 13, url: "https://example.com/comp101/exam13" },
-      { id: 14, url: "https://example.com/comp101/exam14" },
-      { id: 15, url: "https://example.com/comp101/exam15" }
-    ],
-    examSolutions: [
-      { id: 1, url: "https://example.com/comp101/exam-solution1" },
-      { id: 2, url: "https://example.com/comp101/exam-solution2" },
-      { id: 3, url: "https://example.com/comp101/exam-solution3" },
-      { id: 4, url: "https://example.com/comp101/exam-solution4" },
-      { id: 5, url: "https://example.com/comp101/exam-solution5" },
-      { id: 6, url: "https://example.com/comp101/exam-solution6" },
-      { id: 7, url: "https://example.com/comp101/exam-solution7" },
-      { id: 8, url: "https://example.com/comp101/exam-solution8" },
-      { id: 9, url: "https://example.com/comp101/exam-solution9" },
-      { id: 10, url: "https://example.com/comp101/exam-solution10" },
-      { id: 11, url: "https://example.com/comp101/exam-solution11" },
-      { id: 12, url: "https://example.com/comp101/exam-solution12" },
-      { id: 13, url: "https://example.com/comp101/exam-solution13" },
-      { id: 14, url: "https://example.com/comp101/exam-solution14" },
-      { id: 15, url: "https://example.com/comp101/exam-solution15" }
-    ],
-    rating: 4.4,
-    progress: 70
-  }
-];
-
-// ********************************************************************************
-// ** متغيرات جديدة للتحسينات **
-// ********************************************************************************
-let currentCourses = [...courses];
-let sortOrder = 'asc'; // 'asc' for ascending by sem, 'desc' for descending
+let courses = [];
+let currentCourses = [];
+let sortOrder = 'asc';
 let favorites = JSON.parse(localStorage.getItem('favorites')) || [];
 let showFavoritesOnly = false;
 let userProgress = JSON.parse(localStorage.getItem('userProgress')) || {};
+let currentTheme = localStorage.getItem('theme') || 'dark';
+let editingCourseCode = null;
+let isSharedMode = false;
+let pendingAction = null;
+let pendingCourseCode = null;
 
-// تحديث الإحصائيات عند التحميل
-document.addEventListener('DOMContentLoaded', () => {
-  document.getElementById('totalCourses').textContent = courses.length;
-  renderCourses(courses);
-  // تهيئة أيقونات Lucide
-  lucide.createIcons();
-  
-  // تهيئة تقدم المستخدم إذا لم يكن موجوداً
+async function initApp() {
+  changeTheme(currentTheme);
+  await loadCourses();
+  updateStats();
+  populateFilters();
   initializeUserProgress();
-});
+  renderCourses(courses);
+  lucide.createIcons();
+}
 
-// تهيئة تقدم المستخدم
+async function loadCourses() {
+  try {
+    // تحميل المواد المشتركة من LocalStorage
+    const sharedCoursesJSON = localStorage.getItem('sharedCourses');
+    const sharedCoursesObj = sharedCoursesJSON ? JSON.parse(sharedCoursesJSON) : {};
+    const sharedCourses = Object.values(sharedCoursesObj).map(course => {
+      course.shared = true;
+      return course;
+    });
+    
+    const localCourses = JSON.parse(localStorage.getItem('courses')) || getDefaultCourses();
+    
+    courses = [...sharedCourses, ...localCourses];
+    currentCourses = [...courses];
+  } catch (e) {
+    console.log('Error loading courses:', e);
+    courses = getDefaultCourses();
+    currentCourses = [...courses];
+  }
+}
+
+function getDefaultCourses() {
+  return [
+    {
+      code: "CHEM101", name: "كيمياء", dept: "الكيمياء", sem: 1, color: "green", icon: "🧪",
+      desc: "التركيب الذري والروابط الكيميائية والتفاعلات الأساسية.", difficulty: "متوسط",
+      video: "https://example.com/chem101/video", rating: 3.8, progress: 80, shared: false,
+      lectures: Array(15).fill(0).map((_, i) => ({id: i+1, url: `https://example.com/chem101/lecture${i+1}`})),
+      questions: Array(15).fill(0).map((_, i) => ({id: i+1, url: `https://example.com/chem101/question${i+1}`})),
+      solutions: Array(15).fill(0).map((_, i) => ({id: i+1, url: `https://example.com/chem101/solution${i+1}`})),
+      exams: Array(15).fill(0).map((_, i) => ({id: i+1, url: `https://example.com/chem101/exam${i+1}`})),
+      examSolutions: Array(15).fill(0).map((_, i) => ({id: i+1, url: `https://example.com/chem101/exam-solution${i+1}`}))
+    },
+    {
+      code: "PHYS101", name: "فيزياء", dept: "الفيزياء", sem: 1, color: "purple", icon: "🔬",
+      desc: "دراسة القوانين الأساسية للفيزياء والميكانيكا والحرارة.", difficulty: "متقدم",
+      video: "https://example.com/phys101/video", rating: 4.2, progress: 40, shared: false,
+      lectures: Array(15).fill(0).map((_, i) => ({id: i+1, url: `https://example.com/phys101/lecture${i+1}`})),
+      questions: Array(15).fill(0).map((_, i) => ({id: i+1, url: `https://example.com/phys101/question${i+1}`})),
+      solutions: Array(15).fill(0).map((_, i) => ({id: i+1, url: `https://example.com/phys101/solution${i+1}`})),
+      exams: Array(15).fill(0).map((_, i) => ({id: i+1, url: `https://example.com/phys101/exam${i+1}`})),
+      examSolutions: Array(15).fill(0).map((_, i) => ({id: i+1, url: `https://example.com/phys101/exam-solution${i+1}`}))
+    },
+    {
+      code: "MATH101", name: "تفاضل وتكامل", dept: "الرياضيات", sem: 1, color: "cyan", icon: "∫",
+      desc: "دراسة النهايات، المشتقات، التكاملات وتطبيقاتها.", difficulty: "متقدم",
+      video: "https://example.com/math101/video", rating: 4.5, progress: 65, shared: false,
+      lectures: Array(15).fill(0).map((_, i) => ({id: i+1, url: `https://example.com/math101/lecture${i+1}`})),
+      questions: Array(15).fill(0).map((_, i) => ({id: i+1, url: `https://example.com/math101/question${i+1}`})),
+      solutions: Array(15).fill(0).map((_, i) => ({id: i+1, url: `https://example.com/math101/solution${i+1}`})),
+      exams: Array(15).fill(0).map((_, i) => ({id: i+1, url: `https://example.com/math101/exam${i+1}`})),
+      examSolutions: Array(15).fill(0).map((_, i) => ({id: i+1, url: `https://example.com/math101/exam-solution${i+1}`}))
+    }
+  ];
+}
+
+function updateStats() {
+  document.getElementById('totalCourses').textContent = courses.length;
+  const depts = new Set(courses.map(c => c.dept));
+  document.getElementById('totalDepts').textContent = depts.size;
+}
+
+function populateFilters() {
+  const depts = [...new Set(courses.map(c => c.dept))];
+  const sems = [...new Set(courses.map(c => c.sem))].sort((a, b) => a - b);
+  
+  const deptFilter = document.getElementById('deptFilter');
+  deptFilter.innerHTML = '<option value="">كل الأقسام 📚</option>';
+  depts.forEach(dept => {
+    deptFilter.innerHTML += `<option value="${dept}">${dept}</option>`;
+  });
+  
+  const semFilter = document.getElementById('semFilter');
+  semFilter.innerHTML = '<option value="">كل الترمات 📅</option>';
+  sems.forEach(sem => {
+    semFilter.innerHTML += `<option value="${sem}">ترم ${sem}</option>`;
+  });
+}
+
 function initializeUserProgress() {
-  if (Object.keys(userProgress).length === 0) {
-    courses.forEach(course => {
+  courses.forEach(course => {
+    if (!userProgress[course.code]) {
       userProgress[course.code] = {
         progress: course.progress || 0,
         completedLectures: 0,
         completedQuestions: 0,
-        completedSolutions: 0,
         lastAccessed: null
       };
-    });
-    saveUserProgress();
-  }
+    }
+  });
+  saveUserProgress();
 }
 
-// حفظ تقدم المستخدم في localStorage
 function saveUserProgress() {
   localStorage.setItem('userProgress', JSON.stringify(userProgress));
 }
 
-// حفظ المفضلة في localStorage
 function saveFavorites() {
   localStorage.setItem('favorites', JSON.stringify(favorites));
 }
 
-// دالة لعرض الكروت
+function saveLocalCourses() {
+  const localCourses = courses.filter(c => !c.shared);
+  localStorage.setItem('courses', JSON.stringify(localCourses));
+}
+
+async function saveSharedCourse(course) {
+  try {
+    // استخدم LocalStorage بدلاً من Firebase
+    let sharedCourses = JSON.parse(localStorage.getItem('sharedCourses')) || {};
+    sharedCourses[course.code] = course;
+    localStorage.setItem('sharedCourses', JSON.stringify(sharedCourses));
+    return true;
+  } catch (e) {
+    console.error('Error saving shared course:', e);
+    return false;
+  }
+}
+
+async function deleteSharedCourse(courseCode) {
+  try {
+    let sharedCourses = JSON.parse(localStorage.getItem('sharedCourses')) || {};
+    delete sharedCourses[courseCode];
+    localStorage.setItem('sharedCourses', JSON.stringify(sharedCourses));
+    return true;
+  } catch (e) {
+    console.error('Error deleting shared course:', e);
+    return false;
+  }
+}
+
+function changeTheme(theme) {
+  const body = document.getElementById('mainBody');
+  const bg = document.getElementById('animatedBg');
+  
+  body.className = body.className.replace(/theme-\w+/, `theme-${theme}`);
+  currentTheme = theme;
+  localStorage.setItem('theme', theme);
+  
+  const shapes = bg.querySelectorAll('.floating-shape');
+  if (theme === 'ocean') {
+    shapes[0].style.background = '#0099ff';
+    shapes[1].style.background = '#0066cc';
+    shapes[2].style.background = '#00ccff';
+  } else if (theme === 'sunset') {
+    shapes[0].style.background = '#ff6b9d';
+    shapes[1].style.background = '#c44569';
+    shapes[2].style.background = '#f38181';
+  } else if (theme === 'forest') {
+    shapes[0].style.background = '#26de81';
+    shapes[1].style.background = '#20bf6b';
+    shapes[2].style.background = '#4cd137';
+  } else {
+    shapes[0].style.background = '#06b6d4';
+    shapes[1].style.background = '#a855f7';
+    shapes[2].style.background = '#ec4899';
+  }
+  
+  showNotification(`تم تغيير المظهر إلى ${getThemeName(theme)}`, 'success');
+}
+
+function getThemeName(theme) {
+  const names = {
+    dark: 'المظهر الداكن',
+    ocean: 'مظهر المحيط',
+    sunset: 'مظهر الغروب',
+    forest: 'مظهر الغابة'
+  };
+  return names[theme] || 'المظهر الداكن';
+}
+
 function renderCourses(courseList) {
   const grid = document.getElementById('coursesGrid');
   const resultsCount = document.getElementById('resultsCount');
-  grid.innerHTML = ''; // تفريغ الشبكة
+  grid.innerHTML = '';
   
-  // تطبيق فلتر المفضلة إذا كان مفعل
   const filteredList = showFavoritesOnly 
     ? courseList.filter(course => favorites.includes(course.code))
     : courseList;
@@ -1544,16 +914,21 @@ function renderCourses(courseList) {
     return;
   }
 
-  filteredList.forEach(course => {
+  filteredList.forEach((course, index) => {
     const isFavorite = favorites.includes(course.code);
     const progress = userProgress[course.code]?.progress || 0;
+    const isShared = course.shared || false;
     
     const card = document.createElement('div');
-    card.className = `card glass-strong course-card text-right transition-all duration-300 transform`;
+    card.className = 'card glass-strong course-card text-right';
+    card.style.setProperty('--index', index);
     card.innerHTML = `
       <div class="card-body p-6">
         <div class="flex justify-between items-start mb-4">
-          <span class="badge badge-lg bg-${course.color}-600 text-white font-bold p-3">${course.code}</span>
+          <div class="flex flex-col gap-1">
+            <span class="badge badge-lg bg-${course.color}-600 text-white font-bold p-3">${course.code}</span>
+            ${isShared ? '<span class="badge badge-warning badge-sm"><i data-lucide="users" class="w-3 h-3 inline ml-1"></i>مشتركة</span>' : ''}
+          </div>
           <div class="flex items-center gap-2">
             <button class="favorite-btn ${isFavorite ? 'active' : ''}" onclick="toggleFavorite('${course.code}')">
               <i data-lucide="heart" class="w-5 h-5 ${isFavorite ? 'fill-current' : ''}"></i>
@@ -1564,7 +939,6 @@ function renderCourses(courseList) {
         <h2 class="card-title text-2xl font-extrabold text-${course.color}-300 mb-2">${course.name}</h2>
         <p class="text-gray-300 text-sm mb-4">${course.desc}</p>
         
-        <!-- شريط التقدم -->
         <div class="mb-4">
           <div class="flex justify-between text-xs text-gray-400 mb-1">
             <span>التقدم</span>
@@ -1579,21 +953,22 @@ function renderCourses(courseList) {
           <span><i data-lucide="gauge" class="inline w-3 h-3 ml-1"></i> ${course.difficulty}</span>
         </div>
         
-        <!-- التقييم -->
         <div class="flex items-center justify-between mb-4">
           <div class="flex items-center">
             <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-current"></i>
             <span class="text-sm text-gray-300 mr-1">${course.rating}</span>
           </div>
-          <span class="text-xs text-gray-400">${Math.floor(Math.random() * 100) + 50} مراجعة</span>
         </div>
         
-        <div class="card-actions justify-end">
+        <div class="card-actions justify-end gap-2">
           <button class="btn btn-sm btn-outline btn-cyan" onclick="showResources('${course.code}')">
-            <i data-lucide="folder-open" class="w-4 h-4"></i> المصادر والأسئلة
+            <i data-lucide="folder-open" class="w-4 h-4"></i> المصادر
           </button>
-          <button class="btn btn-sm btn-outline btn-${course.color}" onclick="updateProgress('${course.code}', 10)">
-            <i data-lucide="plus" class="w-4 h-4"></i> تحديث التقدم
+          <button class="btn btn-sm btn-outline btn-${course.color}" onclick="editCourse('${course.code}')">
+            <i data-lucide="edit" class="w-4 h-4"></i> تعديل
+          </button>
+          <button class="btn btn-sm btn-outline btn-error" onclick="deleteCourse('${course.code}', ${isShared})">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
           </button>
         </div>
       </div>
@@ -1601,11 +976,9 @@ function renderCourses(courseList) {
     grid.appendChild(card);
   });
 
-  // إعادة تهيئة أيقونات Lucide بعد إضافة محتوى جديد
   lucide.createIcons();
 }
 
-// دالة التصفية والبحث
 function filterCourses() {
   const searchTerm = document.getElementById('search').value.toLowerCase();
   const deptFilter = document.getElementById('deptFilter').value;
@@ -1618,9 +991,7 @@ function filterCourses() {
                           course.desc.toLowerCase().includes(searchTerm);
     
     const matchesDept = deptFilter === "" || course.dept === deptFilter;
-    
     const matchesSem = semFilter === "" || course.sem.toString() === semFilter;
-    
     const matchesDifficulty = difficultyFilter === "" || course.difficulty === difficultyFilter;
     
     return matchesSearch && matchesDept && matchesSem && matchesDifficulty;
@@ -1629,150 +1000,28 @@ function filterCourses() {
   renderCourses(currentCourses);
 }
 
-// دالة إعادة تعيين عوامل التصفية
 function resetFilters() {
   document.getElementById('search').value = '';
   document.getElementById('deptFilter').value = '';
   document.getElementById('semFilter').value = '';
   document.getElementById('difficultyFilter').value = '';
-  sortOrder = 'asc'; // إعادة الترتيب للوضع الافتراضي
-  document.querySelector('.btn-pink').innerHTML = '<i data-lucide="sort-asc" class="w-4 h-4"></i> ترتيب';
+  sortOrder = 'asc';
   currentCourses = [...courses];
   showFavoritesOnly = false;
   renderCourses(currentCourses);
 }
 
-// دالة الترتيب (بواسطة الترم)
 function sortCourses() {
   if (sortOrder === 'asc') {
-    currentCourses.sort((a, b) => b.sem - a.sem); // ترتيب تنازلي
+    currentCourses.sort((a, b) => b.sem - a.sem);
     sortOrder = 'desc';
-    document.querySelector('.btn-pink').innerHTML = '<i data-lucide="sort-desc" class="w-4 h-4"></i> ترتيب (تنازلي)';
   } else {
-    currentCourses.sort((a, b) => a.sem - b.sem); // ترتيب تصاعدي
+    currentCourses.sort((a, b) => a.sem - b.sem);
     sortOrder = 'asc';
-    document.querySelector('.btn-pink').innerHTML = '<i data-lucide="sort-asc" class="w-4 h-4"></i> ترتيب (تصاعدي)';
   }
   renderCourses(currentCourses);
 }
 
-// دالة عرض تفاصيل الموارد
-function showResources(courseCode) {
-  const course = courses.find(c => c.code === courseCode);
-  if (!course) return;
-
-  // تحديث تاريخ آخر زيارة
-  if (userProgress[courseCode]) {
-    userProgress[courseCode].lastAccessed = new Date().toISOString();
-    saveUserProgress();
-  }
-
-  document.getElementById('resources_modal_title').textContent = `مصادر وأسئلة مادة: ${course.name} (${course.code})`;
-  const contentDiv = document.getElementById('resources_content');
-  contentDiv.innerHTML = '';
- 
-  // الفيديو الأساسي
-  contentDiv.innerHTML += `
-    <div class="glass rounded-xl p-4">
-      <h4 class="text-xl font-bold text-cyan-300 mb-3 flex items-center">
-        <i data-lucide="youtube" class="w-5 h-5 ml-2"></i> رابط الفيديو الأساسي
-      </h4>
-      <a href="${course.video}" target="_blank" class="btn btn-sm btn-block btn-outline btn-cyan">
-        فتح الفيديو
-      </a>
-    </div>
-  `;
-
-  // محاضرات
-  contentDiv.innerHTML += `
-    <div class="glass rounded-xl p-4">
-      <h4 class="text-xl font-bold text-purple-300 mb-3 flex items-center">
-        <i data-lucide="file-text" class="w-5 h-5 ml-2"></i> روابط شرح المحاضرات (15 رابط)
-      </h4>
-      <div class="grid grid-cols-3 md:grid-cols-5 gap-2">
-        ${course.lectures.map(lecture => `
-          <a href="${lecture.url}" target="_blank" class="btn btn-xs btn-outline btn-purple text-xs link-item">
-            ${lecture.id}
-          </a>
-        `).join('')}
-      </div>
-    </div>
-  `;
-
-  // أسئلة
-  contentDiv.innerHTML += `
-    <div class="glass rounded-xl p-4">
-      <h4 class="text-xl font-bold text-pink-300 mb-3 flex items-center">
-        <i data-lucide="help-circle" class="w-5 h-5 ml-2"></i> روابط ملفات الأسئلة (15 ملف)
-      </h4>
-      <div class="grid grid-cols-3 md:grid-cols-5 gap-2">
-        ${course.questions.map(question => `
-          <a href="${question.url}" target="_blank" class="btn btn-xs btn-outline btn-pink text-xs link-item">
-            ${question.id}
-          </a>
-        `).join('')}
-      </div>
-    </div>
-  `;
-
-  // حلول
-  contentDiv.innerHTML += `
-    <div class="glass rounded-xl p-4">
-      <h4 class="text-xl font-bold text-green-300 mb-3 flex items-center">
-        <i data-lucide="check-square" class="w-5 h-5 ml-2"></i> روابط حلول الأسئلة (15 حل)
-      </h4>
-      <div class="grid grid-cols-3 md:grid-cols-5 gap-2">
-        ${course.solutions.map(solution => `
-          <a href="${solution.url}" target="_blank" class="btn btn-xs btn-outline btn-green text-xs link-item">
-            ${solution.id}
-          </a>
-        `).join('')}
-      </div>
-    </div>
-  `;
-
-  // امتحانات السنين
-  contentDiv.innerHTML += `
-    <div class="glass rounded-xl p-4">
-      <h4 class="text-xl font-bold text-yellow-300 mb-3 flex items-center">
-        <i data-lucide="clipboard-list" class="w-5 h-5 ml-2"></i> امتحانات السنين (15 امتحان)
-      </h4>
-      <div class="grid grid-cols-3 md:grid-cols-5 gap-2">
-        ${course.exams.map(exam => `
-          <a href="${exam.url}" target="_blank" class="btn btn-xs btn-outline btn-yellow text-xs link-item">
-            ${exam.id}
-          </a>
-        `).join('')}
-      </div>
-    </div>
-  `;
-
-  // حلول امتحانات السنين
-  contentDiv.innerHTML += `
-    <div class="glass rounded-xl p-4">
-      <h4 class="text-xl font-bold text-orange-300 mb-3 flex items-center">
-        <i data-lucide="clipboard-check" class="w-5 h-5 ml-2"></i> حلول امتحانات السنين (15 حل)
-      </h4>
-      <div class="grid grid-cols-3 md:grid-cols-5 gap-2">
-        ${course.examSolutions.map(solution => `
-          <a href="${solution.url}" target="_blank" class="btn btn-xs btn-outline btn-orange text-xs link-item">
-            ${solution.id}
-          </a>
-        `).join('')}
-      </div>
-    </div>
-  `;
-
-  // إعادة تهيئة أيقونات Lucide داخل الـ modal
-  lucide.createIcons();
-  document.getElementById('resources_modal').showModal();
-}
-
-// ********************************************************************************
-// ** دوال جديدة للتحسينات **
-// ********************************************************************************
-
-// تبديل حالة المفضلة
 function toggleFavorite(courseCode) {
   const index = favorites.indexOf(courseCode);
   if (index > -1) {
@@ -1786,19 +1035,14 @@ function toggleFavorite(courseCode) {
   renderCourses(currentCourses);
 }
 
-// تبديل عرض المفضلة فقط
 function toggleFavoritesView() {
   showFavoritesOnly = !showFavoritesOnly;
-  const favoritesBtn = document.querySelector('.btn-cyan');
-  const favoritesIcon = document.getElementById('favoritesIcon');
   const favoritesText = document.getElementById('favoritesText');
   
   if (showFavoritesOnly) {
-    favoritesIcon.setAttribute('data-lucide', 'heart');
     favoritesText.textContent = 'عرض الكل';
     showNotification('عرض المواد المفضلة فقط', 'info');
   } else {
-    favoritesIcon.setAttribute('data-lucide', 'heart');
     favoritesText.textContent = 'المفضلة';
   }
   
@@ -1806,91 +1050,136 @@ function toggleFavoritesView() {
   renderCourses(currentCourses);
 }
 
-// تحديث تقدم المستخدم
-function updateProgress(courseCode, increment) {
+function showResources(courseCode) {
+  const course = courses.find(c => c.code === courseCode);
+  if (!course) return;
+
   if (userProgress[courseCode]) {
-    userProgress[courseCode].progress = Math.min(100, userProgress[courseCode].progress + increment);
+    userProgress[courseCode].lastAccessed = new Date().toISOString();
     saveUserProgress();
-    showNotification(`تم تحديث تقدم مادة ${courseCode}`, 'success');
-    renderCourses(currentCourses);
   }
+
+  document.getElementById('resources_modal_title').textContent = `مصادر: ${course.name} (${course.code})`;
+  const contentDiv = document.getElementById('resources_content');
+  contentDiv.innerHTML = '';
+ 
+  contentDiv.innerHTML = `
+    <div class="glass rounded-xl p-4 mb-4">
+      <h4 class="text-xl font-bold text-cyan-300 mb-3 flex items-center">
+        <i data-lucide="youtube" class="w-5 h-5 ml-2"></i> الفيديو الأساسي
+      </h4>
+      <a href="${course.video}" target="_blank" class="btn btn-sm btn-block btn-outline btn-cyan">فتح الفيديو</a>
+    </div>
+    
+    ${generateResourceSection('محاضرات', course.lectures, 'purple', 'file-text')}
+    ${generateResourceSection('أسئلة', course.questions, 'pink', 'help-circle')}
+    ${generateResourceSection('حلول', course.solutions, 'green', 'check-square')}
+    ${generateResourceSection('امتحانات', course.exams, 'yellow', 'clipboard-list')}
+    ${generateResourceSection('حلول الامتحانات', course.examSolutions, 'orange', 'clipboard-check')}
+  `;
+
+  lucide.createIcons();
+  document.getElementById('resources_modal').showModal();
 }
 
-// عرض نموذج التقدم الدراسي
+function generateResourceSection(title, items, color, icon) {
+  if (!items || items.length === 0) return '';
+  
+  return `
+    <div class="glass rounded-xl p-4 mb-4">
+      <h4 class="text-xl font-bold text-${color}-300 mb-3 flex items-center">
+        <i data-lucide="${icon}" class="w-5 h-5 ml-2"></i> ${title} (${items.length})
+      </h4>
+      <div class="grid grid-cols-3 md:grid-cols-5 gap-2">
+        ${items.map(item => `
+          <a href="${item.url}" target="_blank" class="btn btn-xs btn-outline btn-${color} text-xs link-item">${item.id}</a>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
 function toggleProgressView() {
   const modal = document.getElementById('progress_modal');
-  const overallProgress = document.getElementById('overallProgress');
-  const semesterProgress = document.getElementById('semesterProgress');
-  const courseProgress = document.getElementById('courseProgress');
+  const contentDiv = document.getElementById('progress_content');
   
-  // حساب التقدم الإجمالي
-  const totalProgress = Object.values(userProgress).reduce((sum, progress) => sum + progress.progress, 0);
-  const avgProgress = Math.round(totalProgress / Object.keys(userProgress).length);
-  overallProgress.textContent = `${avgProgress}%`;
+  const totalProgress = Object.values(userProgress).reduce((sum, p) => sum + p.progress, 0);
+  const avgProgress = Math.round(totalProgress / Object.keys(userProgress).length) || 0;
   
-  // تحديث دائرة التقدم
-  const circle = document.querySelector('.progress-ring-circle');
-  const circumference = 2 * Math.PI * 40;
-  const offset = circumference - (avgProgress / 100) * circumference;
-  circle.style.strokeDashoffset = offset;
+  contentDiv.innerHTML = `
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+      <div class="glass rounded-xl p-4 text-center">
+        <h4 class="text-lg font-bold text-cyan-300 mb-4">إجمالي التقدم</h4>
+        <div class="text-5xl font-black text-cyan-400">${avgProgress}%</div>
+      </div>
+      
+      <div class="glass rounded-xl p-4">
+        <h4 class="text-lg font-bold text-cyan-300 mb-3">التقدم حسب الترم</h4>
+        <div class="space-y-3">${generateSemesterProgress()}</div>
+      </div>
+    </div>
+    
+    <div class="glass rounded-xl p-4">
+      <h4 class="text-lg font-bold text-cyan-300 mb-3">التقدم حسب المادة</h4>
+      <div class="space-y-3">${generateCourseProgress()}</div>
+    </div>
+  `;
   
-  // حساب التقدم حسب الترم
+  modal.showModal();
+}
+
+function generateSemesterProgress() {
   const semProgress = {};
   courses.forEach(course => {
-    if (!semProgress[course.sem]) {
-      semProgress[course.sem] = { total: 0, count: 0 };
-    }
-    semProgress[course.sem].total += userProgress[course.code].progress;
+    if (!semProgress[course.sem]) semProgress[course.sem] = { total: 0, count: 0 };
+    semProgress[course.sem].total += userProgress[course.code]?.progress || 0;
     semProgress[course.sem].count++;
   });
   
-  semesterProgress.innerHTML = '';
-  for (const sem in semProgress) {
+  return Object.keys(semProgress).sort().map(sem => {
     const avg = Math.round(semProgress[sem].total / semProgress[sem].count);
-    semesterProgress.innerHTML += `
+    return `
       <div class="flex justify-between items-center">
         <span>ترم ${sem}</span>
-        <div class="w-24 bg-gray-700 rounded-full h-2.5">
+        <div class="w-32 bg-gray-700 rounded-full h-2.5">
           <div class="bg-cyan-400 h-2.5 rounded-full" style="width: ${avg}%"></div>
         </div>
         <span class="text-sm">${avg}%</span>
       </div>
     `;
-  }
-  
-  // عرض التقدم حسب المادة
-  courseProgress.innerHTML = '';
-  courses.forEach(course => {
-    const progress = userProgress[course.code].progress;
-    courseProgress.innerHTML += `
-      <div class="flex justify-between items-center">
-        <span class="text-sm truncate flex-1 mr-2">${course.name}</span>
-        <div class="w-24 bg-gray-700 rounded-full h-2.5">
-          <div class="bg-${course.color}-400 h-2.5 rounded-full" style="width: ${progress}%"></div>
-        </div>
-        <span class="text-sm w-8 text-right">${progress}%</span>
-      </div>
-    `;
-  });
-  
-  modal.showModal();
+  }).join('');
 }
 
-// تصدير البيانات
+function generateCourseProgress() {
+  return courses.map(course => {
+    const progress = userProgress[course.code]?.progress || 0;
+    return `
+      <div class="flex justify-between items-center">
+        <span class="text-sm truncate flex-1 mr-2">${course.name}</span>
+        <div class="w-32 bg-gray-700 rounded-full h-2.5">
+          <div class="bg-${course.color}-400 h-2.5 rounded-full" style="width: ${progress}%"></div>
+        </div>
+        <span class="text-sm w-12 text-right">${progress}%</span>
+      </div>
+    `;
+  }).join('');
+}
+
 function exportData() {
   const data = {
+    courses: courses,
     favorites: favorites,
     progress: userProgress,
+    theme: currentTheme,
     exportDate: new Date().toISOString()
   };
   
   const dataStr = JSON.stringify(data, null, 2);
   const dataBlob = new Blob([dataStr], {type: 'application/json'});
-  
   const url = URL.createObjectURL(dataBlob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = `engineering_platform_data_${new Date().toISOString().split('T')[0]}.json`;
+  link.download = `engineering_data_${new Date().toISOString().split('T')[0]}.json`;
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
@@ -1899,7 +1188,265 @@ function exportData() {
   showNotification('تم تصدير بياناتك بنجاح', 'success');
 }
 
-// عرض الإشعارات
+function openAddCourseModal(shared) {
+  isSharedMode = shared;
+  editingCourseCode = null;
+  
+  const title = shared ? 'إضافة مادة للجميع' : 'إضافة مادة جديدة';
+  document.getElementById('course_modal_title').querySelector('span').textContent = title;
+  
+  const badge = document.getElementById('shared_badge');
+  if (shared) {
+    badge.classList.remove('hidden');
+  } else {
+    badge.classList.add('hidden');
+  }
+  
+  clearCourseForm();
+  document.getElementById('add_course_modal').showModal();
+  lucide.createIcons();
+}
+
+function editCourse(courseCode) {
+  const course = courses.find(c => c.code === courseCode);
+  if (!course) return;
+  
+  editingCourseCode = courseCode;
+  isSharedMode = course.shared || false;
+  
+  const title = course.shared ? `تعديل مادة مشتركة: ${course.name}` : `تعديل مادة: ${course.name}`;
+  document.getElementById('course_modal_title').querySelector('span').textContent = title;
+  
+  const badge = document.getElementById('shared_badge');
+  if (course.shared) {
+    badge.classList.remove('hidden');
+  } else {
+    badge.classList.add('hidden');
+  }
+  
+  document.getElementById('course_code').value = course.code;
+  document.getElementById('course_name').value = course.name;
+  document.getElementById('course_dept').value = course.dept;
+  document.getElementById('course_sem').value = course.sem;
+  document.getElementById('course_difficulty').value = course.difficulty;
+  document.getElementById('course_desc').value = course.desc;
+  document.getElementById('course_video').value = course.video;
+  document.getElementById('course_icon').value = course.icon;
+  document.getElementById('course_color').value = course.color;
+  
+  document.getElementById('add_course_modal').showModal();
+  lucide.createIcons();
+}
+
+function deleteCourse(courseCode, isShared) {
+  if (isShared) {
+    pendingAction = 'delete';
+    pendingCourseCode = courseCode;
+    document.getElementById('auth_modal').showModal();
+    lucide.createIcons();
+  } else {
+    if (!confirm(`هل أنت متأكد من حذف مادة ${courseCode}؟`)) return;
+    performDelete(courseCode, false);
+  }
+}
+
+async function performDelete(courseCode, isShared) {
+  if (isShared) {
+    const success = await deleteSharedCourse(courseCode);
+    if (!success) {
+      showNotification('فشل حذف المادة المشتركة', 'error');
+      return;
+    }
+  }
+  
+  courses = courses.filter(c => c.code !== courseCode);
+  currentCourses = currentCourses.filter(c => c.code !== courseCode);
+  delete userProgress[courseCode];
+  
+  if (!isShared) {
+    saveLocalCourses();
+  }
+  saveUserProgress();
+  updateStats();
+  populateFilters();
+  renderCourses(currentCourses);
+  
+  showNotification('تم حذف المادة بنجاح', 'success');
+}
+
+function clearCourseForm() {
+  document.getElementById('course_code').value = '';
+  document.getElementById('course_name').value = '';
+  document.getElementById('course_dept').selectedIndex = 0;
+  document.getElementById('course_sem').value = '1';
+  document.getElementById('course_difficulty').selectedIndex = 1;
+  document.getElementById('course_desc').value = '';
+  document.getElementById('course_video').value = '';
+  document.getElementById('course_icon').value = '';
+  document.getElementById('course_color').selectedIndex = 0;
+  
+  ['lectures', 'questions', 'solutions', 'exams', 'exam_solutions'].forEach(type => {
+    document.getElementById(`${type}_container`).innerHTML = '';
+  });
+}
+
+function generateLinkInputs(type, count) {
+  const container = document.getElementById(`${type}_container`);
+  container.innerHTML = '';
+  
+  for (let i = 1; i <= count; i++) {
+    const input = document.createElement('input');
+    input.type = 'url';
+    input.className = 'input input-sm glass w-full';
+    input.placeholder = `رابط ${i}`;
+    input.dataset.type = type;
+    input.dataset.id = i;
+    container.appendChild(input);
+  }
+  
+  lucide.createIcons();
+}
+
+function saveCourse() {
+  if (isSharedMode) {
+    pendingAction = 'save';
+    document.getElementById('auth_modal').showModal();
+    lucide.createIcons();
+  } else {
+    performSave(false);
+  }
+}
+
+async function performSave(isShared) {
+  const code = document.getElementById('course_code').value.trim();
+  const name = document.getElementById('course_name').value.trim();
+  
+  if (!code || !name) {
+    showNotification('يرجى إدخال كود واسم المادة', 'error');
+    return;
+  }
+  
+  const courseData = {
+    code: code,
+    name: name,
+    dept: document.getElementById('course_dept').value,
+    sem: parseInt(document.getElementById('course_sem').value),
+    difficulty: document.getElementById('course_difficulty').value,
+    desc: document.getElementById('course_desc').value,
+    video: document.getElementById('course_video').value || 'https://example.com/video',
+    icon: document.getElementById('course_icon').value || '📚',
+    color: document.getElementById('course_color').value,
+    rating: 4.0,
+    progress: 0,
+    shared: isShared,
+    lectures: getLinksFromContainer('lectures'),
+    questions: getLinksFromContainer('questions'),
+    solutions: getLinksFromContainer('solutions'),
+    exams: getLinksFromContainer('exams'),
+    examSolutions: getLinksFromContainer('exam_solutions')
+  };
+  
+  if (editingCourseCode) {
+    const index = courses.findIndex(c => c.code === editingCourseCode);
+    if (index !== -1) {
+      const oldShared = courses[index].shared;
+      courses[index] = courseData;
+      
+      if (isShared) {
+        const success = await saveSharedCourse(courseData);
+        if (!success) {
+          showNotification('فشل تحديث المادة المشتركة', 'error');
+          return;
+        }
+        if (!oldShared) {
+          saveLocalCourses();
+        }
+      } else {
+        saveLocalCourses();
+      }
+      
+      showNotification('تم تحديث المادة بنجاح', 'success');
+    }
+  } else {
+    if (courses.find(c => c.code === code)) {
+      showNotification('كود المادة موجود مسبقاً', 'error');
+      return;
+    }
+    
+    if (isShared) {
+      const success = await saveSharedCourse(courseData);
+      if (!success) {
+        showNotification('فشل إضافة المادة المشتركة', 'error');
+        return;
+      }
+    }
+    
+    courses.push(courseData);
+    userProgress[code] = { progress: 0, completedLectures: 0, completedQuestions: 0, lastAccessed: null };
+    
+    if (!isShared) {
+      saveLocalCourses();
+    }
+    saveUserProgress();
+    
+    showNotification('تم إضافة المادة بنجاح', 'success');
+  }
+  
+  updateStats();
+  populateFilters();
+  currentCourses = [...courses];
+  renderCourses(currentCourses);
+  
+  document.getElementById('add_course_modal').close();
+}
+
+function getLinksFromContainer(type) {
+  const container = document.getElementById(`${type}_container`);
+  const inputs = container.querySelectorAll('input');
+  const links = [];
+  
+  inputs.forEach(input => {
+    if (input.value.trim()) {
+      links.push({ id: parseInt(input.dataset.id), url: input.value.trim() });
+    }
+  });
+  
+  return links.length > 0 ? links : Array(15).fill(0).map((_, i) => ({id: i+1, url: `https://example.com/${type}${i+1}`}));
+}
+
+function verifyAuth() {
+  const username = document.getElementById('auth_username').value;
+  const password = document.getElementById('auth_password').value;
+  
+  if (username === ADMIN_CREDENTIALS.username && password === ADMIN_CREDENTIALS.password) {
+    document.getElementById('auth_modal').close();
+    
+    if (pendingAction === 'save') {
+      performSave(true);
+    } else if (pendingAction === 'delete') {
+      performDelete(pendingCourseCode, true);
+    }
+    
+    pendingAction = null;
+    pendingCourseCode = null;
+    document.getElementById('auth_username').value = '';
+    document.getElementById('auth_password').value = '';
+    
+    showNotification('تمت المصادقة بنجاح', 'success');
+  } else {
+    showNotification('اسم المستخدم أو كلمة المرور غير صحيحة', 'error');
+  }
+}
+
+function cancelAuth() {
+  document.getElementById('auth_modal').close();
+  document.getElementById('auth_username').value = '';
+  document.getElementById('auth_password').value = '';
+  pendingAction = null;
+  pendingCourseCode = null;
+  isSharedMode = false;
+}
+
 function showNotification(message, type = 'info') {
   const notification = document.createElement('div');
   notification.className = `notification glass p-4 rounded-lg flex items-center gap-2 ${
@@ -1908,13 +1455,11 @@ function showNotification(message, type = 'info') {
     'border-r-4 border-cyan-500'
   }`;
   
-  const icon = type === 'success' ? 'check-circle' : 
-               type === 'error' ? 'x-circle' : 'info';
+  const icon = type === 'success' ? 'check-circle' : type === 'error' ? 'x-circle' : 'info';
   
   notification.innerHTML = `
     <i data-lucide="${icon}" class="w-5 h-5 ${
-      type === 'success' ? 'text-green-400' : 
-      type === 'error' ? 'text-red-400' : 'text-cyan-400'
+      type === 'success' ? 'text-green-400' : type === 'error' ? 'text-red-400' : 'text-cyan-400'
     }"></i>
     <span>${message}</span>
   `;
@@ -1922,10 +1467,24 @@ function showNotification(message, type = 'info') {
   document.body.appendChild(notification);
   lucide.createIcons();
   
-  setTimeout(() => {
-    notification.remove();
-  }, 3000);
+  setTimeout(() => notification.remove(), 3000);
 }
+
+function openIconPicker() {
+  document.getElementById('icon_picker_modal').showModal();
+  lucide.createIcons();
+}
+
+function selectIcon(icon) {
+  document.getElementById('course_icon').value = icon;
+  document.getElementById('icon_picker_modal').close();
+  showNotification('تم اختيار الأيقونة', 'success');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  initApp();
+});
 </script>
+
 </body>
 </html>
